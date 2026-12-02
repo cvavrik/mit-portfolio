@@ -32,6 +32,13 @@ export interface MetricsTable {
   footnote?: string;
 }
 
+export interface FeatureSpotlight {
+  title: string;
+  description: string;
+  media: MediaAsset[];
+  downloadLink?: OutcomeLink;
+}
+
 export interface OutcomeLink {
   label: string;
   url: string;
@@ -59,6 +66,7 @@ export interface ProjectData {
   architectureSummary: string;
   executionSubsystems: ExecutionItem[];
   metricsTable?: MetricsTable;
+  spotlight?: FeatureSpotlight;
   processReceipts: MediaAsset[];
   outcomeLinks: OutcomeLink[];
   limitationToMitBridge: string;
@@ -197,7 +205,51 @@ export const PROJECTS: ProjectData[] = [
           "Organized and hosted PHYSARUM AND ME AND YOU in a Manhattan gallery space—mapping the organism's growth to a reference art piece, curating an accompanying musical score/playlist, and writing interpretive scripts and descriptive aids alongside a long-form Substack essay.",
       },
     ],
+    spotlight: {
+      title: "Bio-Typography: The Slime Mold Font",
+      description:
+        "Scanning nine days of Physarum polycephalum growth frames for emergent letterforms, each glyph was isolated, vectorized into black-and-white SVGs, cleaned in Birdfont, and compiled into a real, installable TrueType typeface.",
+      media: [
+        {
+          filename: "physarum_font_o.png",
+          path: "/assets/physarum_font_o.png",
+          type: "image",
+          caption:
+            "Emergent 'O' glyph isolated from slime mold growth and framed in Birdfont.",
+          todoPlaceholder: "[TODO: physarum_font_o.png]",
+        },
+        {
+          filename: "physarum_font_video.mp4",
+          path: "/assets/physarum_font_video.mp4",
+          type: "video",
+          caption:
+            "Typing live with the compiled Slime Mold Font (.ttf).",
+          todoPlaceholder: "[TODO: physarum_font_video.mp4]",
+        },
+      ],
+      downloadLink: {
+        label: "Download Slime Mold Font (.ttf)",
+        url: "/assets/SlimeMoldFont.ttf",
+        isTodo: false,
+        download: true,
+      },
+    },
     processReceipts: [
+      {
+        filename: "physarum_poster.jpg",
+        path: "/assets/physarum_poster.jpg",
+        type: "image",
+        caption:
+          "Exhibition poster for PHYSARUM AND ME AND YOU (1030 6th Ave, Manhattan) with curatorial manifesto.",
+        todoPlaceholder: "[TODO: physarum_poster.jpg]",
+      },
+      {
+        filename: "physarum_crowd.jpg",
+        path: "/assets/physarum_crowd.jpg",
+        type: "image",
+        caption: "",
+        todoPlaceholder: "[TODO: physarum_crowd.jpg]",
+      },
       {
         filename: "physarum_rig.jpg",
         path: "/assets/physarum_rig.jpg",
@@ -213,13 +265,6 @@ export const PROJECTS: ProjectData[] = [
         caption:
           "Early cultivation iterations—debugging agar consistency and contamination without a wet lab.",
         todoPlaceholder: "[TODO: physarum_plates.jpg]",
-      },
-      {
-        filename: "physarum_crowd.jpg",
-        path: "/assets/physarum_crowd.jpg",
-        type: "image",
-        caption: "",
-        todoPlaceholder: "[TODO: physarum_crowd.jpg]",
       },
       {
         filename: "physarum_iterations.jpg",

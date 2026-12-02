@@ -200,6 +200,66 @@ export function ProjectDrawer({
                 )}
               </section>
 
+              {/* Optional Feature Spotlight (e.g., Bio-Typography: The Slime Mold Font) */}
+              {project.spotlight && (
+                <section className="space-y-5 border-t border-stone-border pt-8">
+                  <div className="flex flex-wrap items-baseline justify-between gap-4">
+                    <h2 className="font-serif text-2xl text-ink">
+                      {project.spotlight.title}
+                    </h2>
+                    {project.spotlight.downloadLink && (
+                      <a
+                        href={assetPath(project.spotlight.downloadLink.url)}
+                        download={
+                          project.spotlight.downloadLink.download
+                            ? true
+                            : undefined
+                        }
+                        className="inline-flex items-center gap-1.5 rounded-full bg-plum px-3.5 py-1.5 font-mono text-xs text-paper-elevated hover:bg-plum-hover transition-colors"
+                      >
+                        <span>{project.spotlight.downloadLink.label}</span>
+                        <Download className="h-3.5 w-3.5" />
+                      </a>
+                    )}
+                  </div>
+
+                  <p className="font-sans text-base leading-relaxed text-ink-secondary">
+                    {project.spotlight.description}
+                  </p>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-start">
+                    {project.spotlight.media.map((item, idx) => (
+                      <figure
+                        key={item.filename}
+                        className={
+                          idx === 0
+                            ? "sm:col-span-5 space-y-2"
+                            : "sm:col-span-7 space-y-2"
+                        }
+                      >
+                        <MediaSlot
+                          asset={item}
+                          aspectClassName={
+                            idx === 0 ? "aspect-square" : "aspect-[16/10]"
+                          }
+                          imgClassName={
+                            item.type === "image"
+                              ? "object-contain bg-white"
+                              : "object-cover"
+                          }
+                          className="rounded-lg border border-stone-border bg-white"
+                        />
+                        {item.caption && (
+                          <figcaption className="font-sans text-xs text-ink-muted leading-relaxed">
+                            {item.caption}
+                          </figcaption>
+                        )}
+                      </figure>
+                    ))}
+                  </div>
+                </section>
+              )}
+
               {/* Block 5: Process & Iteration Visuals (Only rendered if receipts exist) */}
               {project.processReceipts.length > 0 && (
                 <section className="space-y-4 border-t border-stone-border pt-8">
@@ -213,24 +273,45 @@ export function ProjectDrawer({
                         : "grid grid-cols-1 sm:grid-cols-2 gap-6"
                     }
                   >
-                    {project.processReceipts.map((receipt) => (
-                      <figure key={receipt.filename} className="space-y-2">
-                        <MediaSlot
-                          asset={receipt}
-                          aspectClassName={
-                            project.processReceipts.length === 1
-                              ? "aspect-[16/9]"
-                              : "aspect-[4/3]"
+                    {project.processReceipts.map((receipt) => {
+                      const isPoster = receipt.filename.includes("poster");
+                      return (
+                        <figure
+                          key={receipt.filename}
+                          className={
+                            isPoster
+                              ? "sm:col-span-2 space-y-2"
+                              : "space-y-2"
                           }
-                          className="rounded-lg border border-stone-border"
-                        />
-                        {receipt.caption && (
-                          <figcaption className="font-sans text-xs text-ink-muted leading-relaxed">
-                            {receipt.caption}
-                          </figcaption>
-                        )}
-                      </figure>
-                    ))}
+                        >
+                          <MediaSlot
+                            asset={receipt}
+                            aspectClassName={
+                              isPoster
+                                ? "aspect-[3/4] max-h-[620px] mx-auto"
+                                : project.processReceipts.length === 1
+                                ? "aspect-[16/9]"
+                                : "aspect-[4/3]"
+                            }
+                            imgClassName={
+                              isPoster ? "object-contain bg-ink" : undefined
+                            }
+                            className="rounded-lg border border-stone-border"
+                          />
+                          {receipt.caption && (
+                            <figcaption
+                              className={
+                                isPoster
+                                  ? "font-sans text-xs text-ink-muted leading-relaxed text-center"
+                                  : "font-sans text-xs text-ink-muted leading-relaxed"
+                              }
+                            >
+                              {receipt.caption}
+                            </figcaption>
+                          )}
+                        </figure>
+                      );
+                    })}
                   </div>
                 </section>
               )}

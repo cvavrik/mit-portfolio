@@ -10,6 +10,7 @@ interface MediaSlotProps {
   aspectClassName?: string;
   className?: string;
   imgClassName?: string;
+  fit?: "cover" | "contain";
 }
 
 export function MediaSlot({
@@ -17,8 +18,14 @@ export function MediaSlot({
   aspectClassName = "aspect-[16/10]",
   className,
   imgClassName,
+  fit = "cover",
 }: MediaSlotProps) {
   const [hasError, setHasError] = useState(false);
+
+  const mediaFitClass =
+    fit === "contain"
+      ? "w-full h-full object-contain"
+      : "w-full h-full object-cover";
 
   return (
     <div
@@ -37,14 +44,14 @@ export function MediaSlot({
             muted
             playsInline
             onError={() => setHasError(true)}
-            className={clsx("h-full w-full object-cover", imgClassName)}
+            className={clsx(mediaFitClass, imgClassName)}
           />
         ) : (
           <img
             src={assetPath(asset.path)}
             alt={asset.caption}
             onError={() => setHasError(true)}
-            className={clsx("h-full w-full object-cover", imgClassName)}
+            className={clsx(mediaFitClass, imgClassName)}
           />
         )
       ) : (

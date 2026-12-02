@@ -103,7 +103,14 @@ export function ProjectDrawer({
                   <div className="pt-2">
                     <MediaSlot
                       asset={project.heroAsset}
-                      aspectClassName="aspect-[16/9]"
+                      fit={
+                        project.slug === "protein-design" ? "contain" : "cover"
+                      }
+                      aspectClassName={
+                        project.slug === "protein-design"
+                          ? "aspect-[16/9] p-4 bg-white"
+                          : "aspect-[16/9]"
+                      }
                       className="rounded-lg border border-stone-border"
                     />
                   </div>
@@ -239,13 +246,11 @@ export function ProjectDrawer({
                       >
                         <MediaSlot
                           asset={item}
+                          fit="contain"
                           aspectClassName={
-                            idx === 0 ? "aspect-square" : "aspect-[16/10]"
-                          }
-                          imgClassName={
-                            item.type === "image"
-                              ? "object-contain bg-white"
-                              : "object-cover"
+                            idx === 0
+                              ? "aspect-[7/8] bg-white p-2"
+                              : "aspect-[16/10] bg-white"
                           }
                           className="rounded-lg border border-stone-border bg-white"
                         />
@@ -275,26 +280,34 @@ export function ProjectDrawer({
                   >
                     {project.processReceipts.map((receipt) => {
                       const isPoster = receipt.filename.includes("poster");
+                      const isProteinFig = receipt.filename.startsWith("thesis_");
+                      const isPortraitPhoto =
+                        receipt.filename.includes("rig") ||
+                        receipt.filename.includes("plates") ||
+                        receipt.filename.includes("iterations");
+
                       return (
                         <figure
                           key={receipt.filename}
                           className={
-                            isPoster
+                            isPoster || isProteinFig
                               ? "sm:col-span-2 space-y-2"
                               : "space-y-2"
                           }
                         >
                           <MediaSlot
                             asset={receipt}
+                            fit={
+                              isPoster || isProteinFig ? "contain" : "cover"
+                            }
                             aspectClassName={
                               isPoster
-                                ? "aspect-[3/4] max-h-[620px] mx-auto"
-                                : project.processReceipts.length === 1
-                                ? "aspect-[16/9]"
+                                ? "aspect-[612/792] max-w-[520px] mx-auto bg-ink"
+                                : isProteinFig
+                                ? "aspect-[2.15/1] bg-white p-4"
+                                : isPortraitPhoto
+                                ? "aspect-[3/4]"
                                 : "aspect-[4/3]"
-                            }
-                            imgClassName={
-                              isPoster ? "object-contain bg-ink" : undefined
                             }
                             className="rounded-lg border border-stone-border"
                           />
@@ -302,7 +315,7 @@ export function ProjectDrawer({
                             <figcaption
                               className={
                                 isPoster
-                                  ? "font-sans text-xs text-ink-muted leading-relaxed text-center"
+                                  ? "font-sans text-xs text-ink-muted leading-relaxed text-center max-w-lg mx-auto"
                                   : "font-sans text-xs text-ink-muted leading-relaxed"
                               }
                             >

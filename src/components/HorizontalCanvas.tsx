@@ -608,16 +608,29 @@ function ProjectPictureSheet({
   project: ProjectData;
   onOpen: () => void;
 }) {
+  const isDiagram = project.slug === "protein-design";
+
   return (
     <div
       onClick={onOpen}
       className="relative h-full w-full cursor-pointer flex flex-col bg-paper-elevated"
     >
-      <div className="relative flex-1 w-full overflow-hidden bg-paper-subtle">
+      <div
+        className={clsx(
+          "relative flex-1 w-full overflow-hidden",
+          isDiagram ? "bg-white p-6" : "bg-paper-subtle"
+        )}
+      >
         <MediaSlot
           asset={project.thumbnail}
+          fit={isDiagram ? "contain" : "cover"}
           aspectClassName="h-full w-full"
-          imgClassName="transition-transform duration-500 ease-organic group-hover:scale-[1.02]"
+          className={isDiagram ? "bg-white" : undefined}
+          imgClassName={
+            isDiagram
+              ? "transition-transform duration-500 ease-organic group-hover:scale-[1.01]"
+              : "transition-transform duration-500 ease-organic group-hover:scale-[1.02]"
+          }
         />
       </div>
 
@@ -718,7 +731,8 @@ function AboutSheet({
         <div className="md:col-span-5">
           <MediaSlot
             asset={ABOUT_DATA.bioPhoto}
-            aspectClassName="aspect-[4/4]"
+            aspectClassName="aspect-[3/4] max-h-[380px] mx-auto"
+            imgClassName="object-top"
             className="rounded-lg border border-stone-border"
           />
         </div>

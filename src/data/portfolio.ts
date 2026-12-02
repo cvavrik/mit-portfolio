@@ -247,7 +247,8 @@ export const PROJECTS: ProjectData[] = [
         filename: "physarum_crowd.jpg",
         path: "/assets/physarum_crowd.jpg",
         type: "image",
-        caption: "",
+        caption:
+          "Installation view from PHYSARUM AND ME AND YOU in Manhattan, with visitors interacting in front of the Mont Sainte-Victoire projection.",
         todoPlaceholder: "[TODO: physarum_crowd.jpg]",
       },
       {

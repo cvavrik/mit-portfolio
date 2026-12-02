@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Next.js build & static export
+.next/
+out/
+
+# Raw high-res source media (already compressed & copied into public/assets/)
+MIT Media Portfolio Imags/
+
+# OS & editor files
+.DS_Store
+*.log
+.env*.local
+tsconfig.tsbuildinfo
+next-env.d.ts

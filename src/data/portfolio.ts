@@ -655,20 +655,20 @@ export const PROJECTS: ProjectData[] = [
     slug: "charlievavrik-com",
     route: "/work/charlievavrik-com",
     title: "charlievavrik.com",
-    subtitle: "8-Bit Interactive Ocean & Kraken Boss Engine",
-    role: "Sole Builder, Game Engine & Pixel-Art Designer",
+    subtitle: "8-Bit Playable Ocean Personal Site",
+    role: "Sole Builder",
     timeline: "2026",
     tags: ["Design"],
     stack:
-      "TypeScript, React 19, HTML5 Canvas 2D (60fps custom OceanEngine), Web Audio API (zero-dependency 8-bit chiptune synth), Custom Pixel-Art Sprite Sheets, Vite, Tailwind CSS, Vercel Rewrites",
+      "TypeScript, React 19, HTML5 Canvas 2D, Web Audio API, Custom Pixel-Art Sprites, Vite, Tailwind CSS",
     cardHook:
-      "A custom 60fps 8-bit HTML5 Canvas ocean ecosystem where visitors pilot a shark to chomp category fish, trigger crab bone-cleanup cycles, and unlock a hidden Kraken boss battle.",
+      "A playful 8-bit ocean personal site where visitors swim around as a shark, chomp fish to open pages, and stumble onto a secret Kraken boss fight.",
     thumbnail: {
       filename: "ocean_scene.jpg",
       path: "/assets/ocean_scene.jpg",
       type: "image",
       caption:
-        "Full-bleed 8-bit ocean canvas on charlievavrik.com: playable shark, 5 category fish, and bottom-dwelling cleanup crab",
+        "The live 8-bit ocean canvas at charlievavrik.com — steer the shark with WASD, arrows, or clicks to eat category fish",
       todoPlaceholder: "[TODO: ocean_scene.jpg]",
     },
     heroAsset: {
@@ -676,73 +676,84 @@ export const PROJECTS: ProjectData[] = [
       path: "/assets/ocean_scene.jpg",
       type: "image",
       caption:
-        "Interactive 8-bit ocean ecosystem on charlievavrik.com — navigate by swimming into category fish instead of clicking static links",
+        "Live view of charlievavrik.com — an interactive underwater homepage where each menu item is a swimming fish",
       todoPlaceholder: "[TODO: ocean_scene.jpg]",
     },
     thesisHook:
-      "Reimagining the personal website as a living, playable 8-bit marine ecosystem—built from scratch with a 1,800-line TypeScript Canvas 2D engine, Web Audio chiptune synthesizer, and a hidden multi-phase Kraken boss fight that rewards victors with a direct calendar invite.",
+      "A lighthearted personal site built as a playable 8-bit ocean: pilot a shark to chomp your way through About, Projects, Writing, Work, and Contact—plus a hidden Kraken boss fight if you hang around long enough.",
     theTension:
-      "Most personal websites reduce a builder's identity to a sterile vertical list of hyperlinks—passive pages you skim in five seconds and forget. I wanted charlievavrik.com to embody the same playful, ecological curiosity that drives my research: turning navigation itself into an embodied interaction where every click or keypress steers a shark through a living underwater habitat.",
+      "Personal websites usually feel like a dry resume bolted onto a landing page. I wanted mine to be genuinely fun to poke around in—something that rewards curiosity with little ecological details (like fish bones sinking to the seabed for a crab to clean up) and a goofy secret boss fight.",
     architectureFlowRaw:
-      "Pointer / Keyboard Input (WASD, Arrows, Click-to-Swim) → Custom 60fps Canvas 2D Engine (oceanEngine.ts: Shark Kinematics, 3-Stage Bite Approach, Lane-Based Fish AI & Crab Cleanup State Machine) → Dual-Layer Sprite Atlas (Procedural Pixel-Art Fallbacks → Async Custom PNG Hydration) → Procedural Web Audio 8-Bit Synth (audio.ts) & React Modal / Kraken Boss Overlay.",
+      "WASD / Click-to-Swim Input → Canvas 2D Ocean Loop (Shark, Category Fish & Cleanup Crab) → Custom Pixel-Art Sprites & 8-Bit Web Audio SFX → Retro Content Modals & Hidden Kraken Fight.",
     architectureNodes: [
       {
         id: "input",
-        title: "Embodied Navigation",
-        subtitle: "Pointer, Touch & WASD/Arrow Steering",
+        title: "Swim Controls",
+        subtitle: "WASD, Arrow Keys, or Click-to-Swim",
       },
       {
         id: "ocean-engine",
-        title: "60fps Ocean Engine",
-        subtitle: "Canvas 2D Physics, 3-Stage Bite & Crab Cleanup AI",
+        title: "Canvas 2D Reef",
+        subtitle: "Shark, 5 Category Fish & Seabed Crab",
       },
       {
-        id: "sprite-atlas",
-        title: "Hybrid Sprite Atlas",
-        subtitle: "Procedural Pixel Fallbacks → 16 Custom PNG Strips",
+        id: "sprites-audio",
+        title: "Sprites & 8-Bit Audio",
+        subtitle: "Custom Pixel Strips + Web Audio SFX",
       },
       {
-        id: "web-audio",
-        title: "Procedural 8-Bit Audio",
-        subtitle: "Zero-Asset Web Audio API Chiptune Synth",
-      },
-      {
-        id: "boss-loop",
-        title: "Hidden Kraken Boss",
-        subtitle: "10-HP Ink/Swipe Battle → Calendar Booking Unlock",
+        id: "modals-boss",
+        title: "Modals & Secret Boss",
+        subtitle: "Retro Pages + Hidden Kraken Fight",
       },
     ],
     architectureSummary:
-      "Rather than importing a heavy game framework, the entire world runs on a lightweight, zero-dependency TypeScript simulation (`oceanEngine.ts`) rendered onto a pixel-snapped HTML5 Canvas with a separate React UI layer for retro modals, boss health HUD, and keyboard accessibility.",
+      "Built as a lightweight HTML5 Canvas 2D scene layered underneath React retro modals, paired with custom pixel-art sprite strips and synthesized 8-bit chomp, bubble, and chime sound effects using the Web Audio API.",
     executionSubsystems: [
       {
-        title: "Custom 60fps Ocean Simulation Engine (oceanEngine.ts)",
+        title: "Playable Shark Navigation",
         description:
-          "Wrote a 1,830-line Canvas 2D game loop with smooth shark acceleration, velocity-aligned flipping, a 3-stage proximity jaw-opening animation (swim → toothy grin → wide chomp), sinusoidal ambient kelp and rising bubbles, and 5 distinct lane-patrolling category fish (About tuna, Projects angelfish, Writing squid, Work pufferfish, Contact clownfish).",
+          "Visitors steer a shark with keyboard or mouse/touch; as the shark closes in on a category fish (About tuna, Projects angelfish, Writing squid, Work pufferfish, Contact clownfish), it opens its jaw, chomps the fish, and pops open the corresponding retro modal.",
       },
       {
-        title: "Ecological Bone-Drop & Crab Cleanup State Machine",
+        title: "Fish-Bone & Crab Cleanup Loop",
         description:
-          "When the shark chomps a category fish, the corresponding content modal opens while the eaten fish sinks to the seabed as pixel bones. A seabed crab automatically spawns, scuttles over to hoist the skeleton overhead, and carries it off-screen before the category fish fades back into the reef.",
+          "After a fish gets eaten, its pixel skeleton drifts down to the ocean floor while a crab scuttles in to hoist the bones overhead and haul them off-screen before the fish respawns.",
       },
       {
-        title: "Hidden Multi-Phase Kraken Boss Fight",
+        title: "Secret Kraken Boss Fight",
         description:
-          "Designed a secret 10-HP boss encounter (`BossHud` + `BossOutcomeModal`) complete with 3 shark hearts, telegraphed tentacle swipes, rapid concentrated ink-jet bursts, and mid-fight teleportation across the screen. Defeating the Kraken unlocks a celebratory victory screen with a direct Google Calendar booking link.",
+          "Hidden in the reef is a playful 10-HP Kraken encounter with ink bursts, tentacle swipes, and 3 shark hearts—beating it pops up a victory screen with a link to grab time on my calendar.",
       },
       {
-        title: "Hybrid Sprite Atlas & Procedural Web Audio Synth",
+        title: "Custom Pixel Sprites & Chiptune SFX",
         description:
-          "Built a dual-layer sprite loader (`spriteLoader.ts` + `pixelArt.ts`) that renders coded pixel-art fallbacks on frame 1 and hot-swaps 16 custom horizontal PNG sprite strips asynchronously. Paired it with a zero-asset Web Audio API synthesizer (`audio.ts`) generating retro chomps, bubble pops, editorial chimes, and boss battle SFX on the fly.",
+          "Put together custom horizontal sprite sheets for the shark, fish, crab, and Kraken alongside lightweight Web Audio API sound effects (chomps, bubble pops, and chimes) with no external audio files.",
       },
     ],
     processReceipts: [
+      {
+        filename: "ocean_about_modal.jpg",
+        path: "/assets/ocean_about_modal.jpg",
+        type: "image",
+        caption:
+          "The retro About modal triggered after chomping the tuna, complete with pixel-art chrome and direct CV download.",
+        todoPlaceholder: "[TODO: ocean_about_modal.jpg]",
+      },
+      {
+        filename: "ocean_projects_modal.jpg",
+        path: "/assets/ocean_projects_modal.jpg",
+        type: "image",
+        caption:
+          "Mid-swim action: the eaten About tuna drifts down as fish bones on the left while the shark closes in on the Projects angelfish.",
+        todoPlaceholder: "[TODO: ocean_projects_modal.jpg]",
+      },
       {
         filename: "ocean_kraken_boss.jpg",
         path: "/assets/ocean_kraken_boss.jpg",
         type: "image",
         caption:
-          "Hidden Kraken boss battle: 10-HP encounter featuring telegraphed tentacle swipes, ink bursts, and a 3-heart shark survival loop.",
+          "The hidden Kraken boss fight — survive the ink bursts and tentacle swipes to unlock a calendar invite.",
         todoPlaceholder: "[TODO: ocean_kraken_boss.jpg]",
       },
       {
@@ -750,7 +761,7 @@ export const PROJECTS: ProjectData[] = [
         path: "/assets/ocean_sprite_atlas.jpg",
         type: "image",
         caption:
-          "Custom horizontal pixel-art sprite strips (shark swim, 3-frame chomp, Kraken attack, and seabed cleanup crab) loaded into the Canvas 2D atlas.",
+          "Custom pixel-art sprite strips for the swimming/chomping shark, Kraken, and seabed cleanup crab.",
         todoPlaceholder: "[TODO: ocean_sprite_atlas.jpg]",
       },
     ],
@@ -767,7 +778,7 @@ export const PROJECTS: ProjectData[] = [
       },
     ],
     limitationToMitBridge:
-      "Building charlievavrik.com from raw Canvas 2D and Web Audio proved how much warmth, memorability, and delight emerges when interfaces behave like living ecosystems rather than static documents. At the Media Lab, I want to bring this same craft for playful, responsive world-building out of the browser and into physical, biologically coupled instruments.",
+      "This started purely as a fun weekend experiment to see if a personal site could feel more like an arcade toy than a LinkedIn page—a reminder that playful, tactile interaction design makes technical work way more memorable.",
   },
 ];
 

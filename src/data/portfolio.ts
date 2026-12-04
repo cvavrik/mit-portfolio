@@ -753,16 +753,16 @@ export const PROJECTS: ProjectData[] = [
         path: "/assets/ocean_kraken_boss.jpg",
         type: "image",
         caption:
-          "The hidden Kraken boss fight — survive the ink bursts and tentacle swipes to unlock a calendar invite.",
+          "The hidden Kraken boss fight — complete with a 10-HP boss bar, 3 shark hearts, ink bursts, and tentacle swipes.",
         todoPlaceholder: "[TODO: ocean_kraken_boss.jpg]",
       },
       {
-        filename: "ocean_sprite_atlas.jpg",
-        path: "/assets/ocean_sprite_atlas.jpg",
+        filename: "ocean_writing_modal.jpg",
+        path: "/assets/ocean_writing_modal.jpg",
         type: "image",
         caption:
-          "Custom pixel-art sprite strips for the swimming/chomping shark, Kraken, and seabed cleanup crab.",
-        todoPlaceholder: "[TODO: ocean_sprite_atlas.jpg]",
+          "The retro Writing modal triggered by chomping the squid, linking straight out to Breadcrumbs essays.",
+        todoPlaceholder: "[TODO: ocean_writing_modal.jpg]",
       },
     ],
     outcomeLinks: [

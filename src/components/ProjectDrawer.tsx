@@ -278,19 +278,25 @@ export function ProjectDrawer({
                         : "grid grid-cols-1 sm:grid-cols-2 gap-6"
                     }
                   >
-                    {project.processReceipts.map((receipt) => {
+                    {project.processReceipts.map((receipt, idx) => {
                       const isPoster = receipt.filename.includes("poster");
                       const isProteinFig = receipt.filename.startsWith("thesis_");
+                      const isDjangoShot = receipt.filename.startsWith("django_");
                       const isPortraitPhoto =
                         receipt.filename.includes("rig") ||
                         receipt.filename.includes("plates") ||
                         receipt.filename.includes("iterations");
+                      const isOddLastItem =
+                        project.processReceipts.length % 2 === 1 &&
+                        idx === project.processReceipts.length - 1 &&
+                        !isPoster &&
+                        !isProteinFig;
 
                       return (
                         <figure
                           key={receipt.filename}
                           className={
-                            isPoster || isProteinFig
+                            isPoster || isProteinFig || isOddLastItem
                               ? "sm:col-span-2 space-y-2"
                               : "space-y-2"
                           }
@@ -298,13 +304,19 @@ export function ProjectDrawer({
                           <MediaSlot
                             asset={receipt}
                             fit={
-                              isPoster || isProteinFig ? "contain" : "cover"
+                              isPoster || isProteinFig || isDjangoShot
+                                ? "contain"
+                                : "cover"
                             }
                             aspectClassName={
                               isPoster
                                 ? "aspect-[612/792] max-w-[520px] mx-auto bg-ink"
                                 : isProteinFig
                                 ? "aspect-[2.15/1] bg-white p-4"
+                                : isDjangoShot
+                                ? isOddLastItem
+                                  ? "aspect-[1206/836] max-w-[640px] mx-auto bg-[#141210]"
+                                  : "aspect-[1600/1088] bg-[#141210]"
                                 : isPortraitPhoto
                                 ? "aspect-[3/4]"
                                 : "aspect-[4/3]"
@@ -314,7 +326,7 @@ export function ProjectDrawer({
                           {receipt.caption && (
                             <figcaption
                               className={
-                                isPoster
+                                isPoster || isOddLastItem
                                   ? "font-sans text-xs text-ink-muted leading-relaxed text-center max-w-lg mx-auto"
                                   : "font-sans text-xs text-ink-muted leading-relaxed"
                               }

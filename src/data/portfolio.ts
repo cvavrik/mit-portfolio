@@ -445,20 +445,20 @@ export const PROJECTS: ProjectData[] = [
     cardHook:
       'A "physical-to-persona" edge computer-vision, NFC, and local LLM pipeline translating a real dog\'s eating, drinking, and walk telemetry into an embodied voice interface.',
     thumbnail: {
-      filename: "django_thumb.mp4",
-      path: "/assets/django_thumb.mp4",
-      type: "video",
+      filename: "django_voice_ui.jpg",
+      path: "/assets/django_voice_ui.jpg",
+      type: "image",
       caption:
-        "Annotated overhead YOLO11n + HoughCircles feed with live fill telemetry",
-      todoPlaceholder: "[TODO: django_thumb.mp4]",
+        "DjangoVision live voice interface — push-to-talk persona grounded in real-time walk, meal, and bowl-fill telemetry",
+      todoPlaceholder: "[TODO: django_voice_ui.jpg]",
     },
     heroAsset: {
-      filename: "django_cv_feed.mp4",
-      path: "/assets/django_cv_feed.mp4",
-      type: "video",
+      filename: "django_voice_ui.jpg",
+      path: "/assets/django_voice_ui.jpg",
+      type: "image",
       caption:
-        "Annotated overhead YOLO11n + HoughCircles feed alongside live glassmorphic dashboard & voice UI",
-      todoPlaceholder: "[TODO: django_cv_feed.mp4]",
+        "Embodied voice UI: Django responds naturally to \"How's it going?\" using live post-walk and food-bowl state rather than raw telemetry dumps.",
+      todoPlaceholder: "[TODO: django_voice_ui.jpg]",
     },
     thesisHook:
       'A "physical-to-persona" grounding pipeline that translates continuous edge computer-vision and NFC telemetry from a real dog\'s daily life into physiological drives for an embodied, local-LLM voice agent.',
@@ -514,28 +514,28 @@ export const PROJECTS: ProjectData[] = [
     ],
     processReceipts: [
       {
-        filename: "django_annotated_feed.png",
-        path: "/assets/django_annotated_feed.png",
+        filename: "django_dashboard_full.jpg",
+        path: "/assets/django_dashboard_full.jpg",
         type: "image",
         caption:
-          "Annotated overhead Tapo RTSP feed showing YOLO11n bounding boxes, HoughCircles dynamic rim lock, and live fill estimation.",
-        todoPlaceholder: "[TODO: django_annotated_feed.png]",
+          "Live telemetry dashboard at 100% bowl fill: overhead Tapo vision feed paired with real-time food level, hydration dwell, NFC walk tracking, and the COUCH SINK energy drive.",
+        todoPlaceholder: "[TODO: django_dashboard_full.jpg]",
       },
       {
-        filename: "django_edge_cases.png",
-        path: "/assets/django_edge_cases.png",
+        filename: "django_dashboard_empty.jpg",
+        path: "/assets/django_dashboard_empty.jpg",
         type: "image",
         caption:
-          "Debugging physical edge cases: touching-bowl overlap disambiguation, bare-steel specular glare masking, and IR night-vision fallback.",
-        todoPlaceholder: "[TODO: django_edge_cases.png]",
+          "Post-meal telemetry progression: the hybrid fill estimator tracks kibble depletion step-by-step across a meal (83% → 77% → 58% → 9% → 1%) as Django empties the bowl.",
+        todoPlaceholder: "[TODO: django_dashboard_empty.jpg]",
       },
       {
-        filename: "django_dashboard.png",
-        path: "/assets/django_dashboard.png",
+        filename: "django_annotated_feed.jpg",
+        path: "/assets/django_annotated_feed.jpg",
         type: "image",
         caption:
-          "Dark-mode FastAPI dashboard displaying live camera preview, food bowl fill progress, hydration/walk telemetry, and push-to-talk voice chat.",
-        todoPlaceholder: "[TODO: django_dashboard.png]",
+          "Close-up of the overhead Tapo RTSP vision pipeline: dynamic bounding locks separating FOOD (0% EMPTY) and WATER bowls while handling bare-steel reflections.",
+        todoPlaceholder: "[TODO: django_annotated_feed.jpg]",
       },
     ],
     outcomeLinks: [

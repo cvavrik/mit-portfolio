@@ -441,9 +441,9 @@ export const PROJECTS: ProjectData[] = [
     timeline: "2026",
     tags: ["Hardware", "AI / ML"],
     stack:
-      "Tapo Overhead IP Camera (RTSP), Ultralytics YOLO11n, OpenCV (HoughCircles), MobileNetV3-Small, Python, FastAPI, Ollama (llama3.2), gTTS & Web Speech API, iOS Shortcuts + NFC",
+      "Tapo Overhead IP Camera (RTSP), Ultralytics YOLO11n, OpenCV, MobileNetV3, Python, FastAPI, Ollama (llama3.2), gTTS & Web Speech API, iOS Shortcuts + NFC",
     cardHook:
-      'A "physical-to-persona" edge computer-vision, NFC, and local LLM pipeline translating a real dog\'s eating, drinking, and walk telemetry into an embodied voice interface.',
+      'A "physical-to-persona" computer-vision, NFC, and local LLM pipeline translating a real dog\'s eating, drinking, and walk habits into a grounded voice interface.',
     thumbnail: {
       filename: "django_voice_ui.jpg",
       path: "/assets/django_voice_ui.jpg",
@@ -461,55 +461,55 @@ export const PROJECTS: ProjectData[] = [
       todoPlaceholder: "[TODO: django_voice_ui.jpg]",
     },
     thesisHook:
-      'A "physical-to-persona" grounding pipeline that translates continuous edge computer-vision and NFC telemetry from a real dog\'s daily life into physiological drives for an embodied, local-LLM voice agent.',
+      'A "physical-to-persona" pipeline that translates continuous overhead camera vision and NFC walk logs from a real dog\'s daily life into hunger, thirst, and energy states for a local-LLM voice agent.',
     theTension:
       "What is stopping us from speaking with our pets? How do we translate non-human behavior and affect into human-legible media? I built DjangoVision to address that problem: passively sensing my dog Django's actual physical behavior and translating recorded signals into more meaningful representations of feeling and sentiment (hunger, thirst, energy) that can be used to truthfully ground a digital persona.",
     architectureFlowRaw:
-      "Physical Sensors (Overhead Tapo RTSP Camera + Door NFC Tag / iOS Shortcuts) → Edge CV & State Machine (YOLO11n + HoughCircles Rim Lock + 4-State Hysteresis + Hybrid MobileNetV3/HSV Fill Estimator) → Telemetry & Drive Translation (24h Aggregation → Hunger/Thirst/Energy Drives) → Embodied Voice & Web UI (FastAPI + Local llama3.2 via Ollama + gTTS / Web Speech API).",
+      "Physical Sensors (Overhead Tapo Camera + Door NFC Tag / iOS Shortcuts) → Vision & Bowl Tracking (YOLO11n + OpenCV Rim Tracking + Visit Debouncing + Bowl Fill Classifier) → Drive Translation (24h Activity Summary → Hunger / Thirst / Energy States) → Voice & Web UI (FastAPI + Local llama3.2 via Ollama + Speech Synthesis).",
     architectureNodes: [
       {
         id: "sensors",
         title: "Physical Sensors",
-        subtitle: "Overhead Tapo RTSP + Door NFC / iOS Shortcuts",
+        subtitle: "Overhead Tapo Camera + Door NFC / iOS Shortcuts",
       },
       {
         id: "edge-cv",
-        title: "Edge CV & State Machine",
-        subtitle: "YOLO11n + HoughCircles + 4-State Hysteresis + Hybrid Fill CNN/HSV",
+        title: "Vision & Bowl Tracking",
+        subtitle: "YOLO11n + OpenCV Rim Tracking + Bowl Fill Classifier",
       },
       {
         id: "drive-translation",
-        title: "Telemetry & Drive Translation",
-        subtitle: "24h Aggregation → Hunger / Thirst / Energy Drives",
+        title: "Drive Translation",
+        subtitle: "24h Activity Summary → Hunger / Thirst / Energy",
       },
       {
         id: "voice-ui",
-        title: "Embodied Voice & Web UI",
-        subtitle: "FastAPI + Local llama3.2 (Ollama) + gTTS / Web Speech",
+        title: "Voice & Web UI",
+        subtitle: "FastAPI + Local llama3.2 (Ollama) + Voice Chat",
       },
     ],
     architectureSummary:
-      "An overhead Tapo RTSP camera and an iCloud-synced walk tracker continuously feed physical events into a single-instance Python daemon. Instead of dumping raw timestamps into a chatbot, a translation layer converts 24-hour eating, drinking, and walk telemetry into qualitative physiological drives injected invisibly into a local llama3.2 prompt—allowing Django to speak naturally about his real physical state through a push-to-talk web dashboard.",
+      "An overhead Tapo camera and an iCloud-synced walk tracker continuously feed Django's daily routines into a local Python background service. Instead of dumping raw timestamps into a chatbot, a translation layer summarizes 24 hours of eating, drinking, and walks into plain-language hunger, thirst, and energy states—passed into a local llama3.2 prompt so Django can talk naturally about how he's actually doing through a push-to-talk web dashboard.",
     executionSubsystems: [
       {
-        title: "Resilient Edge CV & Hysteresis State Machine (bowl_monitor.py)",
+        title: "Overhead Vision & Bowl Tracking (bowl_monitor.py)",
         description:
-          "Paired Ultralytics YOLO11n (monitoring top-down dog/cat detections at conf=0.18) with OpenCV HoughCircles to dynamically lock onto nudged stainless-steel bowl rims rather than drifting static polygons. Built a 4-state debounce engine (IDLE → CONFIRMING → ENGAGED → DEBOUNCING_ABSENCE) to filter transient passes and absorb mid-meal detection dropouts, protected by an fcntl OS file lock.",
+          "Paired YOLO11n with OpenCV circle detection so the camera dynamically tracks Django's stainless-steel bowls even when he nudges them out of place. Added a multi-step confirmation timer so brief walk-bys or momentary camera dropouts don't log false meals.",
       },
       {
-        title: "Hybrid Bowl Fill Volume Estimator",
+        title: "Bowl Fill Level Estimator",
         description:
-          "Upgraded a custom-trained MobileNetV3-Small binary classifier into a continuous 0–100% tri-state (empty, partial, full) estimator by fusing CNN logit differences with an inner-circle HSV kibble mask and bare-steel specular glare detection.",
+          "Trained a lightweight MobileNetV3 image classifier and combined it with simple color and glare checks inside the food bowl rim to estimate how full the bowl is (0–100%, from empty to full) before and after meals.",
       },
       {
         title: "Physical-to-Persona Drive Translation",
         description:
-          "Merged passive vision logs with iCloud-synced walk logs to compute qualitative hunger, thirst, and energy drives—grounding a local llama3.2 (Ollama) persona without robotic stat recitals.",
+          "Merged passive vision logs with iCloud-synced NFC walk logs to compute qualitative hunger, thirst, and energy drives—grounding a local llama3.2 (Ollama) persona so it talks naturally rather than reciting stats.",
       },
       {
-        title: "Real-World Edge-Case Engineering & Voice UI",
+        title: "Real-World Edge Cases & Voice Dashboard",
         description:
-          "Solved physical-world failure modes—including touching-bowl overlap disambiguation (FOOD ↔ WATER hand-offs), hardwood-floor/kibble color collisions, and monochrome IR night-vision fallbacks—served through a FastAPI dark-mode glassmorphic dashboard with gTTS and Web Speech API voice chat.",
+          "Iterated through messy apartment failure modes—like Django's head crossing between touching food and water bowls, kibble blending in with hardwood floors, and nighttime infrared footage—all surfaced in a clean FastAPI dark-mode dashboard with push-to-talk voice chat.",
       },
     ],
     processReceipts: [

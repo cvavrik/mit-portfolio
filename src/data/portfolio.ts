@@ -261,7 +261,7 @@ export const PROJECTS: ProjectData[] = [
         path: "/assets/physarum_rig.jpg",
         type: "image",
         caption:
-          "Apartment time-lapse rig setup: DSLR, intervalometer, and lighting calibration.",
+          "DIY cardboard capture enclosure built on my desk—blocking ambient apartment light while holding the DSLR lens above the agar dish.",
         todoPlaceholder: "[TODO: physarum_rig.jpg]",
       },
       {
@@ -269,7 +269,7 @@ export const PROJECTS: ProjectData[] = [
         path: "/assets/physarum_plates.jpg",
         type: "image",
         caption:
-          "Early cultivation iterations—debugging agar consistency and contamination without a wet lab.",
+          "Home wetware setup: Physarum polycephalum inoculated on agar with oat-flake nutrient nodes inside a kitchen container.",
         todoPlaceholder: "[TODO: physarum_plates.jpg]",
       },
       {
@@ -277,7 +277,7 @@ export const PROJECTS: ProjectData[] = [
         path: "/assets/physarum_iterations.jpg",
         type: "image",
         caption:
-          "Process documentation capturing key engineering hurdles, failed runs, and artistic iterations.",
+          "Failed run: bacterial and fungal contamination on an early agar plate—part of debugging aseptic technique without a wet lab.",
         todoPlaceholder: "[TODO: physarum_iterations.jpg]",
       },
     ],
@@ -518,7 +518,7 @@ export const PROJECTS: ProjectData[] = [
         path: "/assets/django_dashboard_full.jpg",
         type: "image",
         caption:
-          "Live telemetry dashboard at 100% bowl fill: overhead Tapo vision feed paired with real-time food level, hydration dwell, NFC walk tracking, and the COUCH SINK energy drive.",
+          "Live telemetry dashboard at 100% bowl fill: overhead Tapo camera paired with real-time food level, hydration visits, NFC walk logs, and Django's current energy state.",
         todoPlaceholder: "[TODO: django_dashboard_full.jpg]",
       },
       {
@@ -526,7 +526,7 @@ export const PROJECTS: ProjectData[] = [
         path: "/assets/django_dashboard_empty.jpg",
         type: "image",
         caption:
-          "Post-meal telemetry progression: the hybrid fill estimator tracks kibble depletion step-by-step across a meal (83% → 77% → 58% → 9% → 1%) as Django empties the bowl.",
+          "Post-meal readout: the bowl classifier tracks kibble dropping step-by-step across a meal (83% → 77% → 58% → 9% → 1%) as Django finishes eating.",
         todoPlaceholder: "[TODO: django_dashboard_empty.jpg]",
       },
       {
@@ -534,7 +534,7 @@ export const PROJECTS: ProjectData[] = [
         path: "/assets/django_annotated_feed.jpg",
         type: "image",
         caption:
-          "Close-up of the overhead Tapo RTSP vision pipeline: dynamic bounding locks separating FOOD (0% EMPTY) and WATER bowls while handling bare-steel reflections.",
+          "Close-up of the overhead camera feed: separate tracking boxes locked onto the FOOD (0% EMPTY) and WATER bowls despite stainless-steel glare.",
         todoPlaceholder: "[TODO: django_annotated_feed.jpg]",
       },
     ],
@@ -737,7 +737,7 @@ export const PROJECTS: ProjectData[] = [
         path: "/assets/ocean_about_modal.jpg",
         type: "image",
         caption:
-          "The retro About modal triggered after chomping the tuna, complete with pixel-art chrome and direct CV download.",
+          "The retro About window opened by chomping the tuna, complete with pixel-art borders and a direct CV download.",
         todoPlaceholder: "[TODO: ocean_about_modal.jpg]",
       },
       {
@@ -745,7 +745,7 @@ export const PROJECTS: ProjectData[] = [
         path: "/assets/ocean_projects_modal.jpg",
         type: "image",
         caption:
-          "Mid-swim action: the eaten About tuna drifts down as fish bones on the left while the shark closes in on the Projects angelfish.",
+          "Mid-swim moment: after chomping the About tuna, its fish bones sink on the left while the shark heads toward the Projects angelfish.",
         todoPlaceholder: "[TODO: ocean_projects_modal.jpg]",
       },
       {
@@ -753,7 +753,7 @@ export const PROJECTS: ProjectData[] = [
         path: "/assets/ocean_kraken_boss.jpg",
         type: "image",
         caption:
-          "The hidden Kraken boss fight — complete with a 10-HP boss bar, 3 shark hearts, ink bursts, and tentacle swipes.",
+          "The hidden Kraken boss fight—complete with a 10-HP health bar and 3 shark hearts.",
         todoPlaceholder: "[TODO: ocean_kraken_boss.jpg]",
       },
       {
@@ -761,7 +761,7 @@ export const PROJECTS: ProjectData[] = [
         path: "/assets/ocean_writing_modal.jpg",
         type: "image",
         caption:
-          "The retro Writing modal triggered by chomping the squid, linking straight out to Breadcrumbs essays.",
+          "The retro Writing window triggered by chomping the squid, linking straight out to Breadcrumbs essays.",
         todoPlaceholder: "[TODO: ocean_writing_modal.jpg]",
       },
     ],

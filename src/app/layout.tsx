@@ -3,6 +3,7 @@ import { Alegreya, Lora, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { AppShell } from "@/components/AppShell";
 import { SITE_CONFIG } from "@/data/portfolio";
+import { assetPath } from "@/lib/paths";
 
 const alegreya = Alegreya({
   subsets: ["latin"],
@@ -27,6 +28,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: `${SITE_CONFIG.name}`,
   description: SITE_CONFIG.researchStatement,
+  icons: {
+    icon: assetPath("/favicon.png"),
+    shortcut: assetPath("/favicon.png"),
+    apple: assetPath("/apple-touch-icon.png"),
+  },
 };
 
 export default function RootLayout({

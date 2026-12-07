@@ -257,6 +257,14 @@ export const PROJECTS: ProjectData[] = [
         todoPlaceholder: "[TODO: physarum_crowd.jpg]",
       },
       {
+        filename: "physarum_raw_growth.jpg",
+        path: "/assets/physarum_raw_growth.jpg",
+        type: "image",
+        caption:
+          "Unedited raw DSLR frame captured mid-growth inside the cardboard rig: yellow Physarum veins foraging across oat-flake nutrient nodes.",
+        todoPlaceholder: "[TODO: physarum_raw_growth.jpg]",
+      },
+      {
         filename: "physarum_rig.jpg",
         path: "/assets/physarum_rig.jpg",
         type: "image",

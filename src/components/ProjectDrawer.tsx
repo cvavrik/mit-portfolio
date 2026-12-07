@@ -285,7 +285,8 @@ export function ProjectDrawer({
                       const isPortraitPhoto =
                         receipt.filename.includes("rig") ||
                         receipt.filename.includes("plates") ||
-                        receipt.filename.includes("iterations");
+                        receipt.filename.includes("iterations") ||
+                        receipt.filename.includes("raw_growth");
                       const isCenteredDjangoCloseUp =
                         isDjangoShot &&
                         idx === project.processReceipts.length - 1;

@@ -858,15 +858,6 @@ function AboutSheet({
             >
               Substack ↗
             </a>
-
-            <a
-              href={assetPath(SITE_CONFIG.cvPdfPath)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-ink hover:text-plum transition-colors"
-            >
-              CV (PDF) ↗
-            </a>
           </div>
         </div>
       </div>

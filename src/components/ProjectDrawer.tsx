@@ -40,7 +40,7 @@ export function ProjectDrawer({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 backdrop-blur-xs p-3 sm:p-6 md:p-10"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-ink/40 backdrop-blur-xs p-0 sm:p-6 md:p-10"
         >
           <motion.div
             initial={{ opacity: 0, y: 24, scale: 0.98 }}
@@ -48,10 +48,10 @@ export function ProjectDrawer({
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border border-stone-border bg-paper-elevated shadow-2xl"
+            className="relative flex h-[94dvh] sm:h-auto sm:max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-t-2xl sm:rounded-xl border border-stone-border bg-paper-elevated shadow-2xl"
           >
             {/* Top Bar — Clean Toggle Out */}
-            <div className="flex items-center justify-between border-b border-stone-border bg-paper px-6 py-4">
+            <div className="flex items-center justify-between border-b border-stone-border bg-paper px-4 py-3.5 sm:px-6 sm:py-4 shrink-0">
               <div className="flex items-center gap-3 font-mono text-xs text-ink-muted">
                 <button
                   onClick={() => onSelectAdjacent("prev")}
@@ -82,7 +82,7 @@ export function ProjectDrawer({
             </div>
 
             {/* Scrollable Project Content */}
-            <div className="overflow-y-auto px-6 py-8 sm:px-12 sm:py-10 space-y-10">
+            <div className="overflow-y-auto overscroll-contain px-5 py-6 sm:px-12 sm:py-10 space-y-8 sm:space-y-10">
               {/* Block 1: Title, Metadata & Hero Media */}
               <header className="space-y-4">
                 <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-ink-muted">

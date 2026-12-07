@@ -96,9 +96,8 @@ export function HorizontalCanvas() {
   const getStopX = useCallback((stopIndex: number) => {
     if (stopIndex <= 0 || !trackRef.current || !viewportRef.current) return 0;
     const vw = viewportRef.current.clientWidth;
-    const child = trackRef.current.children[stopIndex] as
-      | HTMLElement
-      | undefined;
+    const items = trackRef.current.querySelectorAll<HTMLElement>("[data-stop]");
+    const child = items[stopIndex];
     if (!child) return 0;
     const centeredX = child.offsetLeft - (vw - child.offsetWidth) / 2;
     return Math.max(0, Math.min(centeredX, maxScrollRef.current));
@@ -107,9 +106,9 @@ export function HorizontalCanvas() {
   const updateBounds = useCallback(() => {
     if (!trackRef.current || !viewportRef.current) return;
     const vw = viewportRef.current.clientWidth;
-    const children = trackRef.current.children;
-    const lastChild = children[children.length - 1] as HTMLElement | undefined;
-    const firstCarouselChild = children[1] as HTMLElement | undefined;
+    const items = trackRef.current.querySelectorAll<HTMLElement>("[data-stop]");
+    const lastChild = items[items.length - 1];
+    const firstCarouselChild = items[1];
 
     if (lastChild) {
       const maxX = Math.max(
@@ -140,6 +139,13 @@ export function HorizontalCanvas() {
   const scrollToStop = useCallback(
     (stopIndex: number) => {
       const clamped = Math.max(0, Math.min(stopIndex, totalStops - 1));
+      if (typeof window !== "undefined" && window.innerWidth < 768) {
+        const items =
+          trackRef.current?.querySelectorAll<HTMLElement>("[data-stop]");
+        const el = items?.[clamped];
+        el?.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
       targetXRef.current = getStopX(clamped);
     },
     [getStopX, totalStops]
@@ -161,12 +167,39 @@ export function HorizontalCanvas() {
     setActiveTag(tag);
   };
 
-  // Pure 60fps rAF loop — updates DOM transforms & scrubber directly via refs (ZERO React re-renders per frame!)
+  // Pure 60fps rAF loop — desktop horizontal engine only (mobile uses native vertical scrolling!)
   useEffect(() => {
-    updateBounds();
-    window.addEventListener("resize", updateBounds);
+    const resetMobileInlineStyles = () => {
+      if (trackRef.current) {
+        trackRef.current.style.transform = "";
+      }
+      if (heroSectionRef.current) {
+        heroSectionRef.current.style.opacity = "";
+        heroSectionRef.current.style.transform = "";
+      }
+      if (firstSheetCardRef.current) {
+        firstSheetCardRef.current.style.opacity = "";
+        firstSheetCardRef.current.style.transform = "";
+      }
+    };
+
+    const handleResize = () => {
+      if (window.innerWidth < 768) {
+        resetMobileInlineStyles();
+      } else {
+        updateBounds();
+      }
+    };
+
+    handleResize();
+    window.addEventListener("resize", handleResize);
 
     const tick = () => {
+      if (window.innerWidth < 768) {
+        rafRef.current = requestAnimationFrame(tick);
+        return;
+      }
+
       const diff = targetXRef.current - currentXRef.current;
       if (Math.abs(diff) > 0.1) {
         currentXRef.current += diff * 0.12;
@@ -217,10 +250,12 @@ export function HorizontalCanvas() {
 
         // 5. Only trigger React state when activeIndex actually changes
         const vw = viewportRef.current.clientWidth;
+        const items =
+          trackRef.current.querySelectorAll<HTMLElement>("[data-stop]");
         let closestIdx = 0;
         let minDistance = Math.abs(0 - x);
-        for (let i = 1; i < trackRef.current.children.length; i++) {
-          const el = trackRef.current.children[i] as HTMLElement;
+        for (let i = 1; i < items.length; i++) {
+          const el = items[i];
           const stopX = el.offsetLeft - (vw - el.offsetWidth) / 2;
           const dist = Math.abs(stopX - x);
           if (dist < minDistance) {
@@ -240,7 +275,7 @@ export function HorizontalCanvas() {
     rafRef.current = requestAnimationFrame(tick);
 
     return () => {
-      window.removeEventListener("resize", updateBounds);
+      window.removeEventListener("resize", handleResize);
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
   }, [updateBounds]);
@@ -338,10 +373,10 @@ export function HorizontalCanvas() {
         onPointerLeave={handlePointerUp}
         className="relative w-full min-h-screen md:h-screen md:overflow-hidden bg-paper select-none flex flex-col justify-between"
       >
-        {/* Top Slime-Mold Oat-Flake HUD — reveals as you glide into the Carousel */}
+        {/* Desktop Top Slime-Mold Oat-Flake HUD — reveals as you glide into the Carousel */}
         <header
           className={clsx(
-            "sticky md:fixed top-0 left-0 right-0 z-30 flex flex-col items-center pt-5 pb-2 px-4 transition-all duration-400 ease-organic pointer-events-none",
+            "hidden md:flex fixed top-0 left-0 right-0 z-30 flex-col items-center pt-5 pb-2 px-4 transition-all duration-400 ease-organic pointer-events-none",
             inCarousel
               ? "opacity-100 translate-y-0"
               : "opacity-0 -translate-y-4"
@@ -398,21 +433,22 @@ export function HorizontalCanvas() {
           </div>
         </header>
 
-        {/* Continuous Horizontal Track: [Full-Viewport Opening Home Page] → [Filtered Carousel Sheets] */}
+        {/* Continuous Horizontal Track on Desktop; Clean Vertical Flow on Mobile */}
         <div className="relative flex-1 flex items-center md:overflow-visible">
           <div
             ref={trackRef}
-            className="flex flex-col md:flex-row items-center will-change-transform w-full md:w-auto"
+            className="flex flex-col md:flex-row items-center will-change-transform w-full md:w-auto pb-12 md:pb-0"
           >
             {/* STOP 0: FULL-SCREEN EDITORIAL HOME PAGE */}
             <section
               ref={heroSectionRef}
-              className="relative shrink-0 w-full md:w-screen min-h-[92vh] md:h-screen flex flex-col justify-between px-8 py-10 sm:px-16 sm:py-14 md:px-24 md:py-16 origin-right will-change-transform overflow-hidden"
+              data-stop="0"
+              className="relative shrink-0 w-full md:w-screen min-h-[82vh] md:h-screen flex flex-col justify-between px-6 py-8 sm:px-14 sm:py-12 md:px-24 md:py-16 origin-right will-change-transform overflow-hidden"
             >
               {/* Blended Exhibition Background Photo (IMG_0174.JPG) — fades cleanly to transparent before touching top, bottom, or left text */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute top-24 bottom-32 left-[42%] right-0 z-0 overflow-hidden"
+                className="pointer-events-none hidden md:block absolute top-24 bottom-32 left-[42%] right-0 z-0 overflow-hidden"
                 style={{
                   WebkitMaskImage:
                     "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 28%, black 58%, black 100%)",
@@ -433,9 +469,9 @@ export function HorizontalCanvas() {
                 />
               </div>
 
-              <div className="relative z-10 flex items-center justify-between text-sm font-sans text-ink-secondary">
+              <div className="relative z-10 flex flex-wrap items-center justify-between gap-y-2 text-xs sm:text-sm font-sans text-ink-secondary">
                 <span>MIT Media Lab Portfolio</span>
-                <nav className="flex items-center gap-6">
+                <nav className="flex items-center gap-4 sm:gap-6">
                   <button
                     onClick={() => {
                       setActiveTag("All");
@@ -478,17 +514,26 @@ export function HorizontalCanvas() {
                 </nav>
               </div>
 
-              <div className="relative z-10 my-auto max-w-4xl py-12">
-                <h1 className="font-serif text-6xl sm:text-7xl md:text-[6.5rem] font-normal tracking-tight text-ink leading-[0.98]">
+              <div className="relative z-10 my-auto max-w-4xl py-8 md:py-12">
+                <h1 className="font-serif text-5xl sm:text-7xl md:text-[6.5rem] font-normal tracking-tight text-ink leading-[1.02] md:leading-[0.98]">
                   {SITE_CONFIG.name}
                 </h1>
-                <p className="mt-8 max-w-2xl font-sans text-xl sm:text-2xl md:text-[1.65rem] leading-[1.5] text-ink-secondary">
+                <p className="mt-5 md:mt-8 max-w-2xl font-sans text-lg sm:text-2xl md:text-[1.65rem] leading-[1.5] text-ink-secondary">
                   {SITE_CONFIG.researchStatement}
                 </p>
+
+                {/* Mobile Hero Exhibition Photo Banner (crisp & unclipped on small screens) */}
+                <div className="mt-6 md:hidden overflow-hidden rounded-xl border border-stone-border">
+                  <img
+                    src={assetPath("/assets/physarum_gallery.jpg")}
+                    alt="PHYSARUM AND ME AND YOU exhibition projection"
+                    className="w-full aspect-[16/10] object-cover object-[58%_50%]"
+                  />
+                </div>
               </div>
 
-              <div className="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-t border-stone-border pt-6">
-                <p className="font-mono text-[11px] text-ink-muted/80">
+              <div className="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-t border-stone-border pt-5 md:pt-6">
+                <p className="hidden md:block font-mono text-[11px] text-ink-muted/80">
                   Scroll or press → to enter portfolio
                 </p>
 
@@ -498,17 +543,40 @@ export function HorizontalCanvas() {
                     scrollToStop(1);
                   }}
                   aria-label="Enter portfolio carousel"
-                  className="group inline-flex items-center gap-4 self-start sm:self-auto"
+                  className="group inline-flex items-center gap-3 sm:gap-4 self-start sm:self-auto"
                 >
-                  <span className="font-serif text-lg text-ink group-hover:text-plum transition-colors">
+                  <span className="font-serif text-base sm:text-lg text-ink group-hover:text-plum transition-colors">
                     Selected Work
                   </span>
-                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-plum text-paper-elevated transition-transform duration-200 group-hover:scale-105 group-active:scale-95">
-                    <ArrowRight className="h-6 w-6 stroke-[2]" />
+                  <span className="flex h-11 w-11 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-plum text-paper-elevated transition-transform duration-200 group-hover:scale-105 group-active:scale-95">
+                    <ArrowRight className="h-5 w-5 sm:h-6 sm:w-6 stroke-[2]" />
                   </span>
                 </button>
               </div>
             </section>
+
+            {/* Mobile Sticky Modality Filter Strip */}
+            <div className="md:hidden sticky top-0 z-30 w-full border-y border-stone-border bg-paper/95 backdrop-blur-sm px-4 py-2.5 overflow-x-auto">
+              <div className="flex items-center gap-4 text-xs font-serif whitespace-nowrap">
+                {SITE_CONFIG.modalityTags.map((tag) => {
+                  const isSelected = activeTag === tag;
+                  return (
+                    <button
+                      key={tag}
+                      onClick={() => handleSelectTag(tag)}
+                      className={clsx(
+                        "py-0.5 transition-colors duration-150",
+                        isSelected
+                          ? "text-plum font-semibold underline decoration-plum underline-offset-4"
+                          : "text-ink-muted"
+                      )}
+                    >
+                      {tag}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
 
             {/* STOPS 1..N: FILTERED HORIZONTAL CAROUSEL SHEETS */}
             {carouselSheets.map((sheet, idx) => {
@@ -518,8 +586,15 @@ export function HorizontalCanvas() {
               return (
                 <div
                   key={sheet.id}
+                  data-stop={stopIndex}
                   onClick={() => {
                     if (hasDraggedRef.current) return;
+                    if (window.innerWidth < 768) {
+                      if (sheet.type === "project") {
+                        setExpandedProject(sheet.project);
+                      }
+                      return;
+                    }
                     if (stopIndex !== activeIndexRef.current) {
                       scrollToStop(stopIndex);
                     } else if (sheet.type === "project") {
@@ -527,7 +602,7 @@ export function HorizontalCanvas() {
                     }
                   }}
                   className={clsx(
-                    "relative shrink-0 w-full md:w-[920px] md:h-[560px] px-4 py-4 md:p-0 md:mr-5",
+                    "relative shrink-0 w-full md:w-[920px] md:h-[560px] px-4 pt-6 pb-2 md:p-0 md:mr-5",
                     idx === 0 && "md:ml-16",
                     idx === carouselSheets.length - 1 &&
                       "md:mr-[calc(50vw-460px)]"
@@ -617,8 +692,8 @@ function ProjectPictureSheet({
     >
       <div
         className={clsx(
-          "relative flex-1 w-full overflow-hidden",
-          isDiagram ? "bg-white p-6" : "bg-paper-subtle"
+          "relative flex-1 w-full overflow-hidden aspect-[16/10] md:aspect-auto",
+          isDiagram ? "bg-white p-4 md:p-6" : "bg-paper-subtle"
         )}
       >
         <MediaSlot
@@ -634,17 +709,17 @@ function ProjectPictureSheet({
         />
       </div>
 
-      <div className="flex items-center justify-between gap-6 border-t border-stone-border bg-paper-elevated px-7 py-5">
+      <div className="flex items-center justify-between gap-4 sm:gap-6 border-t border-stone-border bg-paper-elevated px-5 py-4 sm:px-7 sm:py-5">
         <div className="min-w-0">
-          <div className="flex items-baseline gap-3">
-            <h2 className="font-serif text-2xl font-medium text-ink truncate">
+          <div className="flex items-baseline gap-2.5 sm:gap-3">
+            <h2 className="font-serif text-xl sm:text-2xl font-medium text-ink truncate">
               {project.title}
             </h2>
             <span className="font-mono text-xs text-ink-muted shrink-0">
               {project.timeline.split(" ")[0]}
             </span>
           </div>
-          <p className="mt-1 font-sans text-sm text-ink-secondary line-clamp-1">
+          <p className="mt-1 font-sans text-xs sm:text-sm text-ink-secondary line-clamp-2 sm:line-clamp-1">
             {project.cardHook}
           </p>
         </div>
@@ -655,9 +730,9 @@ function ProjectPictureSheet({
             onOpen();
           }}
           aria-label={`Open ${project.title}`}
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-plum text-paper-elevated transition-transform duration-200 group-hover:scale-105"
+          className="flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-full bg-plum text-paper-elevated transition-transform duration-200 group-hover:scale-105"
         >
-          <ArrowRight className="h-5 w-5 stroke-[2]" />
+          <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5 stroke-[2]" />
         </button>
       </div>
     </div>
@@ -669,14 +744,14 @@ function ProjectPictureSheet({
  * ========================================================================== */
 function WritingSheet() {
   return (
-    <div className="h-full w-full p-10 sm:p-14 flex flex-col justify-between">
-      <div className="flex items-baseline justify-between border-b border-stone-border pb-4">
-        <h2 className="font-serif text-3xl text-ink">Breadcrumbs</h2>
+    <div className="h-full w-full p-6 sm:p-10 md:p-14 flex flex-col justify-between gap-6">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-stone-border pb-4">
+        <h2 className="font-serif text-2xl sm:text-3xl text-ink">Breadcrumbs</h2>
         <a
           href={SITE_CONFIG.substackUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 font-sans text-sm text-plum hover:underline"
+          className="inline-flex items-center gap-1 font-sans text-xs sm:text-sm text-plum hover:underline"
         >
           <span>charlievavrik.substack.com</span>
           <ArrowUpRight className="h-4 w-4" />
@@ -691,24 +766,24 @@ function WritingSheet() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
-            className="group/essay py-5 first:pt-0 last:pb-0 flex items-center justify-between gap-6 transition-colors"
+            className="group/essay py-4 sm:py-5 first:pt-0 last:pb-0 flex items-center justify-between gap-4 sm:gap-6 transition-colors"
           >
             <div>
-              <h3 className="font-serif text-2xl text-ink group-hover/essay:text-plum transition-colors">
+              <h3 className="font-serif text-xl sm:text-2xl text-ink group-hover/essay:text-plum transition-colors">
                 {essay.title}
               </h3>
-              <p className="mt-1 font-sans text-base text-ink-secondary">
+              <p className="mt-1 font-sans text-sm sm:text-base text-ink-secondary">
                 {essay.coreTheme}
               </p>
             </div>
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-plum text-paper-elevated transition-transform duration-200 group-hover/essay:scale-105">
+            <span className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full bg-plum text-paper-elevated transition-transform duration-200 group-hover/essay:scale-105">
               <ArrowRight className="h-4 w-4" />
             </span>
           </a>
         ))}
       </div>
 
-      <div className="font-sans italic text-sm text-ink-muted">
+      <div className="font-sans italic text-xs sm:text-sm text-ink-muted">
         Essays on synthetic biology, material ecology, and mechanistic understanding.
       </div>
     </div>
@@ -726,23 +801,23 @@ function AboutSheet({
   onCopyEmail: () => void;
 }) {
   return (
-    <div className="h-full w-full p-10 sm:p-14 flex flex-col justify-between">
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 my-auto items-center">
+    <div className="h-full w-full p-6 sm:p-10 md:p-14 flex flex-col justify-between">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 my-auto items-center">
         <div className="md:col-span-5">
           <MediaSlot
             asset={ABOUT_DATA.bioPhoto}
-            aspectClassName="aspect-[3/4] max-h-[380px] mx-auto"
+            aspectClassName="aspect-[3/4] max-h-[340px] md:max-h-[380px] mx-auto"
             imgClassName="object-top"
             className="rounded-lg border border-stone-border"
           />
         </div>
 
-        <div className="md:col-span-7 space-y-5">
-          <h2 className="font-serif text-3xl text-ink">About</h2>
+        <div className="md:col-span-7 space-y-4 sm:space-y-5">
+          <h2 className="font-serif text-2xl sm:text-3xl text-ink">About</h2>
           {ABOUT_DATA.paragraphs.map((paragraph, i) => (
             <p
               key={i}
-              className="font-sans text-base leading-relaxed text-ink-secondary"
+              className="font-sans text-sm sm:text-base leading-relaxed text-ink-secondary"
             >
               {paragraph}
             </p>

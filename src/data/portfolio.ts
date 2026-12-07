@@ -110,8 +110,8 @@ export const SITE_CONFIG: GlobalSiteConfig = {
   researchStatement:
     "I build tangible, AI-mediated interfaces that bridge biological intelligence and human affect, driving a shift from passive observation to active co-creation.",
   liveDomain: "https://charlievavrik.com/portfolio",
-  email: "[TODO: Email]",
-  githubUrl: "[TODO: GitHub URL]",
+  email: "charlesvavrik@gmail.com",
+  githubUrl: "https://github.com/cvavrik",
   substackUrl: "https://charlievavrik.substack.com/",
   cvPdfPath: "/assets/Charlie_Vavrik_CV.pdf",
   modalityTags: [
@@ -548,14 +548,9 @@ export const PROJECTS: ProjectData[] = [
     ],
     outcomeLinks: [
       {
-        label: "GitHub Repo",
-        url: "[TODO: GitHub Repo URL]",
-        isTodo: true,
-      },
-      {
-        label: "Demo Video / Voice Interaction Clip",
-        url: "[TODO: Demo Video URL]",
-        isTodo: true,
+        label: "GitHub Repo (django-vision)",
+        url: "https://github.com/cvavrik/django-vision",
+        isTodo: false,
       },
     ],
     limitationToMitBridge:
@@ -779,11 +774,6 @@ export const PROJECTS: ProjectData[] = [
         url: "https://charlievavrik.com",
         isTodo: false,
       },
-      {
-        label: "GitHub Repo",
-        url: "https://github.com/cvavrik/charlievavrik-site",
-        isTodo: false,
-      },
     ],
     limitationToMitBridge:
       "This started purely as a fun weekend experiment to see if a personal site could feel more like an arcade toy than a LinkedIn page—a reminder that playful, tactile interaction design makes technical work way more memorable.",
@@ -823,7 +813,7 @@ export const ABOUT_DATA = {
     todoPlaceholder: "[TODO: headshot_or_maker_photo.jpg]",
   },
   paragraphs: [
-    "I am a synthetic biologist, builder, and technical writer based in New York City. After designing my own Synthetic Biology major at the University of Virginia—where I researched de novo protein design—I advised biopharma teams on oncology strategy at Prescient, consulted on scientific observability at Transfyr.bio, and now write and develop bio x AI theses at Zetta Venture Partners alongside my Substack, Breadcrumbs.",
+    "I am a synthetic biologist, builder, and technical writer based in New York City. After designing my own Synthetic Biology major at the University of Virginia—where I researched de novo protein design—I advised biopharma teams on oncology strategy at Prescient, consulted on scientific observability at Transfyr.bio, and now work as a freelance technical writer developing Bio x AI theses and deep-dives alongside my Substack, Breadcrumbs.",
     "Outside of work, I cultivate slime mold under my bed, take Django to the dog park, and read as much as I can.",
   ],
 };

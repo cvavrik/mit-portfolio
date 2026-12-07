@@ -26,12 +26,32 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: `${SITE_CONFIG.name}`,
+  title: `${SITE_CONFIG.name} — MIT Media Lab Portfolio`,
   description: SITE_CONFIG.researchStatement,
   icons: {
     icon: assetPath("/favicon.png"),
     shortcut: assetPath("/favicon.png"),
     apple: assetPath("/apple-touch-icon.png"),
+  },
+  openGraph: {
+    type: "website",
+    url: SITE_CONFIG.liveDomain,
+    title: `${SITE_CONFIG.name} — MIT Media Lab Portfolio`,
+    description: SITE_CONFIG.researchStatement,
+    images: [
+      {
+        url: `${SITE_CONFIG.liveDomain}/assets/physarum_gallery.jpg`,
+        width: 1600,
+        height: 1067,
+        alt: "Charlie Vavrik — MIT Media Lab Portfolio",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_CONFIG.name} — MIT Media Lab Portfolio`,
+    description: SITE_CONFIG.researchStatement,
+    images: [`${SITE_CONFIG.liveDomain}/assets/physarum_gallery.jpg`],
   },
 };
 

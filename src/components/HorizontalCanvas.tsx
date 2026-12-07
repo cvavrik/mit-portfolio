@@ -842,6 +842,15 @@ function AboutSheet({
             </button>
 
             <a
+              href={SITE_CONFIG.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-ink hover:text-plum transition-colors"
+            >
+              GitHub ↗
+            </a>
+
+            <a
               href={SITE_CONFIG.substackUrl}
               target="_blank"
               rel="noopener noreferrer"

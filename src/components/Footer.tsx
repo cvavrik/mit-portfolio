@@ -27,9 +27,22 @@ export function Footer() {
               <ArrowUpRight className="h-3 w-3" />
             </a>
             <span className="text-stone-border">·</span>
-            <span className="text-ink-muted">{SITE_CONFIG.githubUrl}</span>
+            <a
+              href={SITE_CONFIG.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 transition-colors hover:text-plum"
+            >
+              <span>GitHub</span>
+              <ArrowUpRight className="h-3 w-3" />
+            </a>
             <span className="text-stone-border">·</span>
-            <span className="text-ink-muted">{SITE_CONFIG.email}</span>
+            <a
+              href={`mailto:${SITE_CONFIG.email}`}
+              className="transition-colors hover:text-plum"
+            >
+              {SITE_CONFIG.email}
+            </a>
           </div>
         </div>
       </div>

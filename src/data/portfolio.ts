@@ -567,7 +567,7 @@ export const PROJECTS: ProjectData[] = [
     route: "/work/genofit",
     title: "GenoFit",
     subtitle: "Nucleate NextGen BioAgents Hackathon",
-    role: "Project Lead (Team of 4: Charlie Vavrik, Hana Elmowafy, Arusha Kelkar, Kristina Villanti)",
+    role: "Team of 4: Charlie Vavrik, Hana Elmowafy, Arusha Kelkar, Kristina Villanti",
     timeline: "June 2026",
     tags: ["AI / ML", "Design"],
     stack:
@@ -627,9 +627,9 @@ export const PROJECTS: ProjectData[] = [
       "Users upload a GeneSight PDF and a local Apple Health export.xml (50–500 MB) or sync wearables via Junction. A FastAPI backend extracts structured gene-phenotype pairs and summarizes physiological metrics into a local SQLite database, grounding a GenomeCoach LLM interface on Nebius Token Factory so raw health records stay local while users query their biology in plain English.",
     executionSubsystems: [
       {
-        title: "My Specific Contribution",
+        title: "My Role & Contribution",
         description:
-          "As Project Lead, I authored the product specifications and system requirements—aligning our team to pair a robust local-first technical backend with an intuitive, plain-English user interface—and led our final pitch to the judging panel, earning a Top 10 finish.",
+          "Working as equal contributors across a four-person team, I focused on product management—shaping the product specifications and user experience so our local-first backend stayed intuitive—and led the live presentation to the audience and judging panel, earning a Top 10 finish.",
       },
       {
         title: "Resilient Pharmacogenomic Parsing (parsers/genesight.py)",

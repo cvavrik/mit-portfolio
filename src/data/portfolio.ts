@@ -253,7 +253,7 @@ export const PROJECTS: ProjectData[] = [
         path: "/assets/physarum_crowd.jpg",
         type: "image",
         caption:
-          "Installation view from PHYSARUM AND ME AND YOU in Manhattan, with visitors interacting in front of the Mont Sainte-Victoire projection.",
+          "Installation view from PHYSARUM AND ME AND YOU, with visitors interacting in front of the projection.",
         todoPlaceholder: "[TODO: physarum_crowd.jpg]",
       },
       {
@@ -269,7 +269,7 @@ export const PROJECTS: ProjectData[] = [
         path: "/assets/physarum_rig.jpg",
         type: "image",
         caption:
-          "DIY cardboard capture enclosure built on my desk—blocking ambient apartment light while holding the DSLR lens above the agar dish.",
+          "DIY cardboard capture enclosure—blocking ambient apartment light while holding the DSLR lens above the agar dish.",
         todoPlaceholder: "[TODO: physarum_rig.jpg]",
       },
       {
@@ -373,7 +373,7 @@ export const PROJECTS: ProjectData[] = [
       {
         title: "Target Formulation & Motif Conditioning",
         description:
-          "Sourced the discontinuous neutralizing epitope (H45, K294, T384, N389) from IEDB and native HA sequence from UniProt (folded to PDB via AlphaFold 3), encoding the spatial constraints into RFdiffusion using the contig string 5-15/A45/5-199/A294/5-40/A384/1-4/A389/5-15 to generate variable-length connecting backbones.",
+          "Sourced the discontinuous neutralizing epitope (H45, K294, T384, N389) from IEDB and native hemagglutinin A sequence from UniProt (folded to PDB via AlphaFold 3), encoding the spatial constraints into RFdiffusion using the contig string 5-15/A45/5-199/A294/5-40/A384/1-4/A389/5-15 to generate variable-length connecting backbones.",
       },
       {
         title: "Generative Structural Pipeline",
@@ -383,7 +383,7 @@ export const PROJECTS: ProjectData[] = [
       {
         title: "Custom Batch Evaluation Software & Quantitative Filtering",
         description:
-          "Built custom software to compare generated PDB structures against the native Hemagglutinin reference in batches—automatically calculating pairwise inter-residue distances across the four target epitope residues to quantify how faithfully native geometry was preserved. Combined these batch distance metrics (< 3.0 Å avg. error) with RCSB PDB alignment thresholds (RMSD < 2.0 Å, TM-Score > 0.8): out of 70 generated designs, 22 achieved < 3.0 Å average epitope distance error and 16 passed all structural stability thresholds.",
+          "Built custom software to compare generated PDB structures against the native protein reference in batches—automatically calculating pairwise inter-residue distances across the four target epitope residues to quantify how faithfully native geometry was preserved. Combined these batch distance metrics (< 3.0 Å avg. error) with RCSB PDB alignment thresholds (RMSD < 2.0 Å, TM-Score > 0.8): out of 70 generated designs, 22 achieved < 3.0 Å average epitope distance error and 16 passed all structural stability thresholds.",
       },
     ],
     metricsTable: {
@@ -465,7 +465,7 @@ export const PROJECTS: ProjectData[] = [
       path: "/assets/django_voice_ui.jpg",
       type: "image",
       caption:
-        "Embodied voice UI: Django responds naturally to \"How's it going?\" using live post-walk and food-bowl state rather than raw telemetry dumps.",
+        "Embodied voice UI: Django responds naturally to \"How's it going?\" using live post-walk and food-bowl state rather than raw data dumps.",
       todoPlaceholder: "[TODO: django_voice_ui.jpg]",
     },
     thesisHook:
@@ -500,7 +500,7 @@ export const PROJECTS: ProjectData[] = [
       "An overhead Tapo camera and an iCloud-synced walk tracker continuously feed Django's daily routines into a local Python background service. Instead of dumping raw timestamps into a chatbot, a translation layer summarizes 24 hours of eating, drinking, and walks into plain-language hunger, thirst, and energy states—passed into a local llama3.2 prompt so Django can talk naturally about how he's actually doing through a push-to-talk web dashboard.",
     executionSubsystems: [
       {
-        title: "Overhead Vision & Bowl Tracking (bowl_monitor.py)",
+        title: "Overhead Vision & Bowl Tracking",
         description:
           "Paired YOLO11n with OpenCV circle detection so the camera dynamically tracks Django's stainless-steel bowls even when he nudges them out of place. Added a multi-step confirmation timer so brief walk-bys or momentary camera dropouts don't log false meals.",
       },
@@ -566,7 +566,7 @@ export const PROJECTS: ProjectData[] = [
     timeline: "June 2026",
     tags: ["AI / ML", "Design"],
     stack:
-      "Python, FastAPI, SQLite, pdfplumber, Nebius Token Factory (openai/gpt-oss-120b-fast), Junction Wearable API (Oura/Fitbit/Garmin), Apple Health XML, HTML/CSS/JS, Cursor",
+      "Python, FastAPI, SQLite, pdfplumber, Nebius Token Factory, Junction Wearable API (Oura/Fitbit/Garmin), Apple Health XML, HTML/CSS/JS, Cursor",
     cardHook:
       "A local-first pharmacogenomics and wearables platform that explains Apple Health, Oura, and Fitbit metrics through the lens of a user's GeneSight DNA report.",
     thumbnail: {
@@ -590,12 +590,12 @@ export const PROJECTS: ProjectData[] = [
     theTension:
       "Consumers increasingly hold both static clinical health records (like GeneSight pharmacogenomic reports) and massive streams of continuous wearable data (Apple Health, Oura, Fitbit), yet the two live in completely separate silos—leaving people staring at opaque gene acronyms (COMT, MTHFR, CYP2D6) that can't be connected to sleep recovery scores. We built GenoFit to fuse these two biological layers into a single, local-first conversational interface that connects sources of health data to deliver more connected, meaningful insights.",
     architectureFlowRaw:
-      "Biological Inputs (GeneSight PDF + Local Apple Health export.xml + Junction API for Oura/Fitbit/Garmin) → Dual Parsers (pdfplumber + LLM/Regex Gene Extraction & XML Metric Summarizer) → Local SQLite Session Store (genofit.db) → GenomeCoach Reasoning Layer (FastAPI + Nebius Token Factory / openai/gpt-oss-120b-fast) → Plain-English Web Chat UI.",
+      "Biological Inputs (GeneSight PDF + Apple Health + Junction API for Oura/Fitbit/Garmin) → Dual Parsers (pdfplumber + LLM/Regex Gene Extraction & XML Metric Summarizer) → Local SQLite Session Store (genofit.db) → GenomeCoach Reasoning Layer (FastAPI + Nebius Token Factory / openai/gpt-oss-120b-fast) → Plain-English Web Chat UI.",
     architectureNodes: [
       {
         id: "bio-inputs",
         title: "Biological Inputs",
-        subtitle: "GeneSight PDF + Apple Health export.xml + Junction API",
+        subtitle: "GeneSight PDF + Apple Health + Junction API",
       },
       {
         id: "dual-parsers",
@@ -627,7 +627,7 @@ export const PROJECTS: ProjectData[] = [
           "Working as equal contributors across a four-person team, I focused on product management—shaping the product specifications and user experience so our local-first backend stayed intuitive—and led the live presentation to the audience and judging panel, earning a Top 10 finish.",
       },
       {
-        title: "Resilient Pharmacogenomic Parsing (parsers/genesight.py)",
+        title: "Resilient Pharmacogenomic Parsing",
         description:
           "Extracted raw clinical text via pdfplumber and mapped gene-phenotype pairs (COMT, SLC6A4, MTHFR, CYP2D6, CYP2C19, etc.) into structured JSON using GPT-OSS on Nebius, backed by a deterministic regex fallback if inference fails.",
       },
@@ -685,7 +685,7 @@ export const PROJECTS: ProjectData[] = [
     thesisHook:
       "A lighthearted personal site built as a playable 8-bit ocean: pilot a shark to chomp your way through About, Projects, Writing, Work, and Contact—plus a hidden Kraken boss fight if you hang around long enough.",
     theTension:
-      "Personal websites usually feel like a dry resume bolted onto a landing page. I wanted mine to be genuinely fun to poke around in—something that rewards curiosity with little ecological details (like fish bones sinking to the seabed for a crab to clean up) and a goofy secret boss fight.",
+      "Personal websites usually feel like a dry resume bolted onto a landing page. I wanted mine to be genuinely fun to poke around in—something that rewards curiosity with little ecological details (like fish bones sinking to the seabed for a crab to clean up) and a whimsical secret boss fight.",
     architectureFlowRaw:
       "WASD / Click-to-Swim Input → Canvas 2D Ocean Loop (Shark, Category Fish & Cleanup Crab) → Custom Pixel-Art Sprites & 8-Bit Web Audio SFX → Retro Content Modals & Hidden Kraken Fight.",
     architectureNodes: [
@@ -716,7 +716,7 @@ export const PROJECTS: ProjectData[] = [
       {
         title: "Playable Shark Navigation",
         description:
-          "Visitors steer a shark with keyboard or mouse/touch; as the shark closes in on a category fish (About tuna, Projects angelfish, Writing squid, Work pufferfish, Contact clownfish), it opens its jaw, chomps the fish, and pops open the corresponding retro modal.",
+          "Visitors steer a shark with keyboard or mouse/touch; as the shark closes in on a category fish (About tuna, Projects angelfish, Writing squid, Work pufferfish, Contact clownfish), it opens its jaw, chomps the fish, and pops open the corresponding menu item.",
       },
       {
         title: "Fish-Bone & Crab Cleanup Loop",
@@ -740,7 +740,7 @@ export const PROJECTS: ProjectData[] = [
         path: "/assets/ocean_about_modal.jpg",
         type: "image",
         caption:
-          "The retro About window opened by chomping the tuna, complete with pixel-art borders and a direct CV download.",
+          "The retro About window opened by chomping the tuna, complete with pixel-art borders.",
         todoPlaceholder: "[TODO: ocean_about_modal.jpg]",
       },
       {
@@ -748,7 +748,7 @@ export const PROJECTS: ProjectData[] = [
         path: "/assets/ocean_projects_modal.jpg",
         type: "image",
         caption:
-          "Mid-swim moment: after chomping the About tuna, its fish bones sink on the left while the shark heads toward the Projects angelfish.",
+          "Live gameplay showing the bones of the 'About' tuna drifting to the sea floor.",
         todoPlaceholder: "[TODO: ocean_projects_modal.jpg]",
       },
       {
@@ -764,7 +764,7 @@ export const PROJECTS: ProjectData[] = [
         path: "/assets/ocean_writing_modal.jpg",
         type: "image",
         caption:
-          "The retro Writing window triggered by chomping the squid, linking straight out to Breadcrumbs essays.",
+          "The retro Writing window triggered by chomping the squid, linking straight to Substack essays.",
         todoPlaceholder: "[TODO: ocean_writing_modal.jpg]",
       },
     ],

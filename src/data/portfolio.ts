@@ -331,7 +331,7 @@ export const PROJECTS: ProjectData[] = [
       path: "/assets/protein_hero_render.png",
       type: "image",
       caption:
-        "End-to-end computational pipeline integrating IEDB/UniProt, RFdiffusion, ProteinMPNN, and AlphaFold",
+        "End-to-end computational pipeline integrating IEDB/UniProt, RFdiffusion, ProteinMPNN, and AlphaFold.",
       todoPlaceholder: "[TODO: protein_hero_render.png]",
     },
     thesisHook:
@@ -590,7 +590,7 @@ export const PROJECTS: ProjectData[] = [
     theTension:
       "Consumers increasingly hold both static clinical health records (like GeneSight pharmacogenomic reports) and massive streams of continuous wearable data (Apple Health, Oura, Fitbit), yet the two live in completely separate silos—leaving people staring at opaque gene acronyms (COMT, MTHFR, CYP2D6) that can't be connected to sleep recovery scores. We built GenoFit to fuse these two biological layers into a single, local-first conversational interface that connects sources of health data to deliver more connected, meaningful insights.",
     architectureFlowRaw:
-      "Biological Inputs (GeneSight PDF + Apple Health + Junction API for Oura/Fitbit/Garmin) → Dual Parsers (pdfplumber + LLM/Regex Gene Extraction & XML Metric Summarizer) → Local SQLite Session Store (genofit.db) → GenomeCoach Reasoning Layer (FastAPI + Nebius Token Factory / openai/gpt-oss-120b-fast) → Plain-English Web Chat UI.",
+      "Biological Inputs (GeneSight PDF + Apple Health + Junction API for Oura/Fitbit/Garmin) → Dual Parsers (pdfplumber + LLM/Regex Gene Extraction & XML Metric Summarizer) → Local SQLite Session Store (genofit.db) → GenomeCoach Reasoning Layer (FastAPI + Nebius Token Factory) → Plain-English Web Chat UI.",
     architectureNodes: [
       {
         id: "bio-inputs",
@@ -610,7 +610,7 @@ export const PROJECTS: ProjectData[] = [
       {
         id: "genome-coach",
         title: "GenomeCoach Reasoning",
-        subtitle: "FastAPI + Nebius Token Factory (gpt-oss-120b-fast)",
+        subtitle: "FastAPI + Nebius Token Factory",
       },
       {
         id: "web-chat",
@@ -632,7 +632,7 @@ export const PROJECTS: ProjectData[] = [
           "Extracted raw clinical text via pdfplumber and mapped gene-phenotype pairs (COMT, SLC6A4, MTHFR, CYP2D6, CYP2C19, etc.) into structured JSON using GPT-OSS on Nebius, backed by a deterministic regex fallback if inference fails.",
       },
       {
-        title: "Multi-Source Wearable Fusion (parsers/apple_health.py + Junction API)",
+        title: "Multi-Source Wearable Fusion",
         description:
           "Built local parsing for large Apple Health XML exports (300+ MB) to compute HRV, sleep, resting HR, and recovery summaries, with optional Oura/Garmin/Fitbit metric merging via Junction's sandbox/OAuth API.",
       },
@@ -679,7 +679,7 @@ export const PROJECTS: ProjectData[] = [
       path: "/assets/ocean_scene.jpg",
       type: "image",
       caption:
-        "Live view of charlievavrik.com — an interactive underwater homepage where each menu item is a swimming fish",
+        "Live view of charlievavrik.com — an interactive underwater homepage where each menu item is a swimming fish.",
       todoPlaceholder: "[TODO: ocean_scene.jpg]",
     },
     thesisHook:
@@ -809,7 +809,7 @@ export const ABOUT_DATA = {
     filename: "headshot_or_maker_photo.jpg",
     path: "/assets/headshot_or_maker_photo.jpg",
     type: "image" as const,
-    caption: "Charlie Vavrik — Synthetic biologist, builder & technical writer",
+    caption: "Charlie Vavrik",
     todoPlaceholder: "[TODO: headshot_or_maker_photo.jpg]",
   },
   paragraphs: [

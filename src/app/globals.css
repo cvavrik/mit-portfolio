@@ -4,16 +4,18 @@
 
 @layer base {
   :root {
-    --bg-paper: #F0E7D9;
-    --bg-subtle: #E8DDD0;
-    --border-stone: #D8CEBE;
+    --bg-paper: #FAF7F2;
+    --bg-subtle: #F5EFE4;
+    --bg-parchment: #F0E7D9;
+    --border-stone: #D8CFC2;
+    --border-dark: #B9ADA0;
     --ink-primary: #1A171B;
-    --accent-ochre: #C88800;
+    --accent-ochre: #B87A00;
     --accent-gold: #F8B808;
   }
 
   html {
-    background-color: #F0E7D9;
+    background-color: #FAF7F2;
     color: #1A171B;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
@@ -21,12 +23,12 @@
   }
 
   body {
-    background-color: #F0E7D9;
+    background-color: #FAF7F2;
     color: #1A171B;
   }
 
   ::selection {
-    background-color: #F8B808;
+    background-color: #F0E7D9;
     color: #1A171B;
   }
 }

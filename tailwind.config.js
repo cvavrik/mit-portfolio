@@ -9,33 +9,40 @@ module.exports = {
     extend: {
       colors: {
         paper: {
-          DEFAULT: "#F0E7D9",
-          subtle: "#E8DDD0",
-          elevated: "#FAF6F0",
+          DEFAULT: "#FAF7F2",
+          subtle: "#F5EFE4",
+          parchment: "#F0E7D9",
+          elevated: "#FFFFFF",
         },
         stone: {
-          border: "#D8CEBE",
-          muted: "#6F685F",
-          light: "#EAE0D1",
+          border: "#D8CFC2",
+          dark: "#B9ADA0",
+          muted: "#787068",
+          light: "#EAE2D6",
         },
         ink: {
           DEFAULT: "#1A171B",
-          secondary: "#423D45",
-          muted: "#6E6773",
+          secondary: "#4A433E",
+          muted: "#787068",
         },
-        // Physarum Ochre / Gold accent sampled directly from the 8-bit slime mold sprite
+        // Physarum Ochre accent matching the archival monograph PDF
         plum: {
-          DEFAULT: "#C88800",
-          hover: "#A87000",
+          DEFAULT: "#B87A00",
+          hover: "#966200",
           bright: "#F8B808",
-          soft: "#FAF0D4",
-          border: "#E5C675",
+          soft: "#F5EFE4",
+          border: "#D8CFC2",
         },
       },
       fontFamily: {
         serif: ["var(--font-alegreya)", "Georgia", "serif"],
         sans: ["var(--font-lora)", "Georgia", "serif"],
-        mono: ["var(--font-jetbrains)", "ui-monospace", "SFMono-Regular", "monospace"],
+        mono: [
+          "var(--font-jetbrains)",
+          "ui-monospace",
+          "SFMono-Regular",
+          "monospace",
+        ],
       },
       transitionTimingFunction: {
         organic: "cubic-bezier(0.22, 1, 0.36, 1)",

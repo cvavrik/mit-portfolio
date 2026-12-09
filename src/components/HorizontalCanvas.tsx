@@ -370,7 +370,7 @@ export function HorizontalCanvas() {
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerLeave={handlePointerUp}
-        className="relative w-full min-h-screen md:h-screen md:overflow-hidden bg-paper select-none flex flex-col justify-between"
+        className="relative w-full min-h-screen overflow-x-hidden md:h-screen md:overflow-hidden bg-paper select-none flex flex-col justify-between"
       >
         {/* Desktop Top Architectural HUD + 8-Bit Slime Mold Oat-Flake Scrubber */}
         <header
@@ -442,21 +442,21 @@ export function HorizontalCanvas() {
         </header>
 
         {/* Continuous Horizontal Track on Desktop; Vertical Monograph Flow on Mobile */}
-        <div className="relative flex-1 flex items-center md:overflow-visible">
+        <div className="relative flex-1 flex items-center w-full min-w-0 md:overflow-visible">
           <div
             ref={trackRef}
-            className="flex flex-col md:flex-row items-center will-change-transform w-full md:w-auto pb-12 md:pb-0"
+            className="flex flex-col md:flex-row items-center will-change-transform w-full min-w-0 md:w-auto pb-12 md:pb-0"
           >
             {/* STOP 0: ARCHITECTURAL MONOGRAPH COVER */}
             <section
               ref={heroSectionRef}
               data-stop="0"
-              className="relative shrink-0 w-full md:w-screen min-h-[86vh] md:h-screen flex flex-col justify-between px-6 py-7 sm:px-12 sm:py-10 md:px-20 md:py-12 origin-right will-change-transform overflow-hidden"
+              className="relative shrink-0 w-full md:w-screen min-h-[86vh] md:h-screen flex flex-col justify-between px-5 py-6 sm:px-12 sm:py-10 md:px-16 lg:px-20 md:py-10 origin-right will-change-transform overflow-hidden"
             >
               {/* Top Masthead Strip (matches PDF Page 01) */}
-              <div className="relative z-10 flex flex-wrap items-center justify-between gap-y-2 border-t-2 border-ink border-b border-stone-border py-2.5 font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] text-ink-secondary">
+              <div className="relative z-10 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t-2 border-ink border-b border-stone-border py-2.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.14em] text-ink-secondary">
                 <span>Portfolio · Selected Works</span>
-                <nav className="flex items-center gap-5 sm:gap-7">
+                <nav className="flex items-center gap-3.5 sm:gap-7">
                   <button
                     onClick={() => {
                       setActiveTag("All");
@@ -635,7 +635,7 @@ export function HorizontalCanvas() {
                     }
                   }}
                   className={clsx(
-                    "relative shrink-0 w-full md:w-[920px] md:h-[560px] px-4 pt-6 pb-2 md:p-0 md:mr-6 md:mt-8",
+                    "relative shrink-0 w-full min-w-0 md:w-[860px] lg:w-[920px] md:h-[510px] lg:h-[545px] px-4 pt-6 pb-2 md:p-0 md:mr-6 md:mt-10",
                     idx === 0 && "md:ml-16",
                     idx === carouselSheets.length - 1 &&
                       "md:mr-[calc(50vw-460px)]"
@@ -723,32 +723,46 @@ function ProjectPictureSheet({
   onOpen: () => void;
 }) {
   const isDiagram = project.slug === "protein-design";
+  const isDarkUi = project.slug === "django-vision";
 
   return (
     <div
       onClick={onOpen}
-      className="relative h-full w-full cursor-pointer flex flex-col bg-paper-elevated"
+      className="relative h-full w-full cursor-pointer flex flex-col bg-paper-elevated overflow-hidden"
     >
-      {/* Matted Image / Video Plate */}
-      <div className="relative flex-1 w-full p-2.5 pb-0 bg-paper-elevated flex flex-col">
+      {/* Matted Image / Video Plate — min-h-0 prevents intrinsic media height from pushing caption bar out */}
+      <div className="relative flex-1 min-h-0 w-full p-2.5 pb-0 bg-paper-elevated flex flex-col">
         <div
           className={clsx(
-            "relative flex-1 w-full overflow-hidden border border-stone-border aspect-[16/10] md:aspect-auto",
-            isDiagram ? "bg-white p-4 md:p-6" : "bg-paper-subtle"
+            "relative flex-1 min-h-0 w-full overflow-hidden border border-stone-border aspect-[16/10] md:aspect-auto",
+            isDiagram
+              ? "bg-white p-4 md:p-6"
+              : isDarkUi
+              ? "bg-[#0D0E10]"
+              : "bg-paper-subtle"
           )}
         >
           <MediaSlot
             asset={project.thumbnail}
-            fit={isDiagram ? "contain" : "cover"}
+            fit={isDiagram || isDarkUi ? "contain" : "cover"}
             aspectClassName="h-full w-full"
-            className={isDiagram ? "bg-white" : undefined}
-            imgClassName="transition-transform duration-500 ease-organic group-hover:scale-[1.015]"
+            className={
+              isDiagram
+                ? "bg-white"
+                : isDarkUi
+                ? "bg-[#0D0E10]"
+                : undefined
+            }
+            imgClassName={clsx(
+              "transition-transform duration-500 ease-organic group-hover:scale-[1.015]",
+              project.slug === "genofit" && "object-[50%_28%]"
+            )}
           />
         </div>
       </div>
 
       {/* Architectural Caption & Metadata Strip */}
-      <div className="flex items-center justify-between gap-4 sm:gap-6 border-t border-ink/85 bg-paper px-5 py-4 sm:px-7 sm:py-4 mt-2.5">
+      <div className="shrink-0 flex items-center justify-between gap-4 sm:gap-6 border-t border-ink/85 bg-paper px-5 py-3.5 sm:px-7 sm:py-4 mt-2.5">
         <div className="flex items-baseline gap-3.5 min-w-0">
           <span className="hidden sm:inline font-serif text-3xl leading-none text-plum shrink-0">
             {indexLabel}
@@ -788,7 +802,7 @@ function ProjectPictureSheet({
  * ========================================================================== */
 function WritingSheet() {
   return (
-    <div className="h-full w-full bg-paper p-6 sm:p-10 md:p-12 flex flex-col justify-between gap-6">
+    <div className="h-full w-full overflow-y-auto bg-paper p-5 sm:p-8 md:p-9 flex flex-col justify-between gap-4">
       <div className="flex flex-wrap items-end justify-between gap-3 border-b border-ink pb-4">
         <div className="flex items-end gap-4">
           <span className="font-serif text-4xl sm:text-5xl leading-[0.82] text-plum">
@@ -863,8 +877,8 @@ function AboutSheet({
   onCopyEmail: () => void;
 }) {
   return (
-    <div className="h-full w-full bg-paper p-6 sm:p-10 md:p-12 flex flex-col justify-between gap-6">
-      <div className="flex items-end gap-4 border-b border-ink pb-3.5">
+    <div className="h-full w-full overflow-y-auto bg-paper p-5 sm:p-8 md:p-9 flex flex-col justify-between gap-4">
+      <div className="flex items-end gap-4 border-b border-ink pb-3">
         <span className="font-serif text-4xl sm:text-5xl leading-[0.82] text-plum">
           07
         </span>
@@ -878,12 +892,12 @@ function AboutSheet({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 my-auto items-start">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 my-auto items-start">
         <figure className="md:col-span-4 space-y-2">
           <div className="border border-stone-dark bg-white p-1.5">
             <MediaSlot
               asset={ABOUT_DATA.bioPhoto}
-              aspectClassName="aspect-[3/4] max-h-[280px] md:max-h-[300px] mx-auto"
+              aspectClassName="aspect-[3/4] max-h-[250px] md:max-h-[270px] mx-auto"
               imgClassName="object-top"
             />
           </div>
@@ -895,17 +909,17 @@ function AboutSheet({
           </figcaption>
         </figure>
 
-        <div className="md:col-span-8 space-y-4">
+        <div className="md:col-span-8 space-y-3.5 min-w-0">
           {ABOUT_DATA.paragraphs.map((paragraph, i) => (
             <p
               key={i}
-              className="font-sans text-sm sm:text-[15px] leading-[1.68] text-ink"
+              className="font-sans text-sm sm:text-[14.5px] leading-[1.64] text-ink"
             >
               {paragraph}
             </p>
           ))}
 
-          <div className="pt-4 border-t border-ink grid grid-cols-2 gap-3 font-mono text-[11px]">
+          <div className="pt-3.5 border-t border-ink grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-[11px]">
             <div>
               <div className="text-[9.5px] uppercase tracking-[0.13em] text-ink-muted mb-0.5">
                 Email

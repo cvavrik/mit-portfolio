@@ -175,8 +175,16 @@ export function ProjectDrawer({
                           project.slug === "protein-design"
                             ? "aspect-[16/9] p-4 bg-white"
                             : project.slug === "django-vision"
-                            ? "aspect-[16/9] bg-[#0D0E10]"
+                            ? "aspect-[16/10] bg-[#0D0E10]"
+                            : project.slug === "genofit" ||
+                              project.slug === "charlievavrik-com"
+                            ? "aspect-[16/10]"
                             : "aspect-[16/9]"
+                        }
+                        imgClassName={
+                          project.slug === "genofit"
+                            ? "object-[50%_28%]"
+                            : undefined
                         }
                       />
                     </div>
@@ -446,7 +454,7 @@ export function ProjectDrawer({
                                     ? "aspect-[1206/836] max-w-[620px] mx-auto bg-[#141210]"
                                     : "aspect-[1600/1088] bg-[#141210]"
                                   : isPortraitPhoto
-                                  ? "aspect-[4/3]"
+                                  ? "aspect-[3/4]"
                                   : "aspect-[4/3]"
                               }
                             />

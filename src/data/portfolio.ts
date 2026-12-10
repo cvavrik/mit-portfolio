@@ -554,7 +554,7 @@ export const PROJECTS: ProjectData[] = [
       },
     ],
     limitationToMitBridge:
-      "DjangoVision proved I can ship a resilient, local-first multimodal translation stack that turns messy real-world sensing into an intuitive, truthful human interface—not just logging data, but translating physical state into legible agency. At the Media Lab, I want to extend this exact sensing-to-translation architecture from a pet's bowls to living cellular and molecular telemetry, turning opaque biological signals into tangible, human-interpretable modes of communication.",
+      "DjangoVision proved I can ship a resilient, on-device multimodal translation stack that turns messy real-world sensing into an intuitive, truthful human interface—not just logging data, but translating physical state into legible agency. At the Media Lab, I want to extend this exact sensing-to-translation architecture from a pet's bowls to living cellular and molecular telemetry, turning opaque biological signals into tangible, human-interpretable modes of communication.",
   },
   {
     priority: 4,
@@ -568,7 +568,7 @@ export const PROJECTS: ProjectData[] = [
     stack:
       "Python, FastAPI, SQLite, pdfplumber, Nebius Token Factory, Junction Wearable API (Oura/Fitbit/Garmin), Apple Health XML, HTML/CSS/JS, Cursor",
     cardHook:
-      "A local-first pharmacogenomics and wearables platform that explains Apple Health, Oura, and Fitbit metrics through the lens of a user's GeneSight DNA report.",
+      "A privacy-first pharmacogenomics and wearables platform—processing sensitive DNA and health files on your own device—that explains Apple Health, Oura, and Fitbit metrics through the lens of a user's GeneSight report.",
     thumbnail: {
       filename: "genofit_thumb.jpg",
       path: "/assets/genofit_thumb.jpg",
@@ -586,9 +586,9 @@ export const PROJECTS: ProjectData[] = [
       todoPlaceholder: "[TODO: genofit_pitch.jpg]",
     },
     thesisHook:
-      "A local-first pharmacogenomics and wearables platform that interprets continuous biometric telemetry (HRV, sleep, resting HR, recovery) through the lens of a user's GeneSight gene variants.",
+      "A pharmacogenomics and wearables platform that runs on your own device to keep raw health records private, interpreting continuous biometric data (HRV, sleep, resting HR, recovery) through the lens of a user's GeneSight gene variants.",
     theTension:
-      "Consumers increasingly hold both static clinical health records (like GeneSight pharmacogenomic reports) and massive streams of continuous wearable data (Apple Health, Oura, Fitbit), yet the two live in completely separate silos—leaving people staring at opaque gene acronyms (COMT, MTHFR, CYP2D6) that can't be connected to sleep recovery scores. We built GenoFit to fuse these two biological layers into a single, local-first conversational interface that connects sources of health data to deliver more connected, meaningful insights.",
+      "Consumers increasingly hold both static clinical health records (like GeneSight pharmacogenomic reports) and massive streams of continuous wearable data (Apple Health, Oura, Fitbit), yet the two live in completely separate silos—leaving people staring at opaque gene acronyms (COMT, MTHFR, CYP2D6) that can't be connected to sleep recovery scores. We built GenoFit to fuse these two biological layers into a single, privacy-preserving conversational interface that connects sources of health data to deliver more connected, meaningful insights.",
     architectureFlowRaw:
       "Biological Inputs (GeneSight PDF + Apple Health + Junction API for Oura/Fitbit/Garmin) → Dual Parsers (pdfplumber + LLM/Regex Gene Extraction & XML Metric Summarizer) → Local SQLite Session Store (genofit.db) → GenomeCoach Reasoning Layer (FastAPI + Nebius Token Factory) → Plain-English Web Chat UI.",
     architectureNodes: [
@@ -624,7 +624,7 @@ export const PROJECTS: ProjectData[] = [
       {
         title: "My Role & Contribution",
         description:
-          "Working as equal contributors across a four-person team, I focused on product management—shaping the product specifications and user experience so our local-first backend stayed intuitive—and led the live presentation to the audience and judging panel, earning a Top 10 finish.",
+          "Working as equal contributors across a four-person team, I focused on product management—shaping the product specifications and user experience so our on-device backend stayed intuitive—and led the live presentation to the audience and judging panel, earning a Top 10 finish.",
       },
       {
         title: "Resilient Pharmacogenomic Parsing",
@@ -637,7 +637,7 @@ export const PROJECTS: ProjectData[] = [
           "Built local parsing for large Apple Health XML exports (300+ MB) to compute HRV, sleep, resting HR, and recovery summaries, with optional Oura/Garmin/Fitbit metric merging via Junction's sandbox/OAuth API.",
       },
       {
-        title: "Local-First Agentic Interface (GenomeCoach)",
+        title: "Conversational Health Interface (GenomeCoach)",
         description:
           "Wired a FastAPI backend, SQLite session store (genofit.db), and lightweight HTML/CSS/JS frontend so users can ask plain-English questions about their biometric trends grounded directly in their pharmacogenomic profile.",
       },
